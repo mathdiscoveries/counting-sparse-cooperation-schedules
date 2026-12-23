@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+title: "Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: "Apache-2.0"
+url: "https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules"

@@ -1,0 +1,574 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "1350755b933c9694668448c7efdcbc9514826c1b3f182b3de836bae0893fa596",
+    "lake-manifest.json": "01e57002c1d81cb155cd442f5218f90b8f22eabc9d06d322785812d7fafdd772",
+    "lakefile.toml": "79c31adfbe8443b199a3e5b6f7bcb83ce479022cb13605f130c719c1ae3ce8b4",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "f0ca62a61d0582ad9092750c900baf8615757a0a4e14e7942f0ffd32d1032ba5",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SparseCooperationStaircase.A",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.Dom",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.P",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.Q",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.Stage.gain",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.U",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.U",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.V",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.alternating_play",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.alternating_play",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.avg",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.budget",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.concat",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.concat",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.concatenation_words",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.cost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.cost_minimizer_dimension",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.cost_minimizer_dimension",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.counting_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.counting_rate",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.counting_sandwich",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.deficit_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.dimension_limiting_frequency",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.dimension_limiting_frequency",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.discontinuity_set",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.endpoint_dimension",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.endpoint_dimension",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.endpoint_dimension",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.endpoint_jumps",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.every_nth_threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.every_nth_threshold",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.example_half",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.example_half",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.f",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.h",
+        "details": [
+          "ENNReal.toReal",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.interchanged_letters",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.interruption_threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.onset_asymptotics",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.onset_asymptotics",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.periodic_family",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.periodic_rigidity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.plateau_regularity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.powVar",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.rational_plateau",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.reduction_bijection",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.reduction_bijection",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.reduction_count",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.reduction_count",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.rep",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.staircase_formulas",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.swapped",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.swapped",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.swapped",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.uniform_discrepancy",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.unit_gain_thresholds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.unit_gain_thresholds",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.value₁",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SparseCooperationStaircase.value₂",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SparseCooperationStaircase.alternating_play": "∃ (G : SparseCooperationStaircase.Stage) (_ : 2 * G.P < G.T + G.S), True",
+      "SparseCooperationStaircase.behavior_equivalence": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : 0 < d) (_ : d < 1) (ω : ℕ → SparseCooperationStaircase.Profile), True",
+      "SparseCooperationStaircase.cc_indicator_criterion": "∃ (G : SparseCooperationStaircase.Stage), True",
+      "SparseCooperationStaircase.concatenation_words": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (H : ℕ) (n : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q) (_ : d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1) (_ : q ∣ n) (_ : 0 < n), True",
+      "SparseCooperationStaircase.cost_minimizer_dimension": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : G.T + G.S ≤ 2 * G.P) (_ : d ∈ SparseCooperationStaircase.Dom G.gain), True",
+      "SparseCooperationStaircase.counting_rate": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q), True",
+      "SparseCooperationStaircase.counting_sandwich": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (H : ℕ) (n : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q) (_ : q ≤ H) (_ : d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1) (_ : q ∣ n) (_ : 0 < n), True",
+      "SparseCooperationStaircase.deficit_bound": "∃ (a : ℝ) (d : ℝ) (g : ℝ) (x : ℕ → Bool) (t : ℕ) (l : ℕ) (_ : 0 < d) (_ : d < 1) (_ : 0 < a) (_ : a ≤ 1) (_ : g ≤ SparseCooperationStaircase.V d x t) (_ : SparseCooperationStaircase.cnt x t l ≤ ⌊↑l * a⌋₊), True",
+      "SparseCooperationStaircase.dimension_limiting_frequency": "∃ (d : ℝ) (g : ℝ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g), True",
+      "SparseCooperationStaircase.dimension_zero": "∃ (d : ℝ) (g : ℝ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : Irrational (SparseCooperationStaircase.f d g) ∨ SparseCooperationStaircase.f d g = 1), True",
+      "SparseCooperationStaircase.discontinuity_set": "∃ (d : ℝ) (g : ℝ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g), True",
+      "SparseCooperationStaircase.domain_characterization": "∃ (d : ℝ) (g : ℝ) (_ : 0 < g) (_ : 0 < d) (_ : d < 1), True",
+      "SparseCooperationStaircase.endpoint_dimension": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = ↑p / ↑q} d) (_ : d + d ^ q < 1), True",
+      "SparseCooperationStaircase.endpoint_jumps": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = ↑p / ↑q} d), True",
+      "SparseCooperationStaircase.every_nth_threshold": "∃ (d : ℝ) (g : ℝ) (n : ℕ) (s : ℕ) (_ : 0 < g) (_ : 0 < d) (_ : d < 1) (_ : s < n), True",
+      "SparseCooperationStaircase.example_half": "True",
+      "SparseCooperationStaircase.four_outcome_domain": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : G.T + G.S ≤ 2 * G.P) (_ : 0 < d) (_ : d < 1), True",
+      "SparseCooperationStaircase.frequency_characterization": "∃ (d : ℝ) (g : ℝ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g), True",
+      "SparseCooperationStaircase.frequency_in_discount": "∃ (g : ℝ) (_ : 0 < g), True",
+      "SparseCooperationStaircase.gain_realization": "∃ (g : ℝ), True",
+      "SparseCooperationStaircase.interchanged_letters": "∃ (p : ℕ) (q : ℕ) (j : ℕ) (_ : 0 < p) (_ : p < q), True",
+      "SparseCooperationStaircase.interruption_threshold": "∃ (d : ℝ) (g : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "SparseCooperationStaircase.irrational_levels": "∃ (g : ℝ) (_ : 0 < g), True",
+      "SparseCooperationStaircase.large_denominator_jumps": "∃ (g : ℝ) (_ : 0 < g) (K : Set ℝ) (_ : IsCompact K) (_ : K ⊆ SparseCooperationStaircase.Dom g), True",
+      "SparseCooperationStaircase.least_cost": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : G.T + G.S ≤ 2 * G.P) (_ : d ∈ SparseCooperationStaircase.Dom G.gain), True",
+      "SparseCooperationStaircase.least_frequency_pair": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : G.T + G.S ≤ 2 * G.P) (_ : d ∈ SparseCooperationStaircase.Dom G.gain), True",
+      "SparseCooperationStaircase.onset_asymptotics": "∃ (d : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < d) (_ : d < 1) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q), True",
+      "SparseCooperationStaircase.periodic_cost_minimizers": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : G.T + G.S ≤ 2 * G.P) (_ : d ∈ SparseCooperationStaircase.Dom G.gain) (n : ℕ) (_ : 0 < n) (ω : ℕ → SparseCooperationStaircase.Profile) (_ : ∀ (t : ℕ), ω (t + n) = ω t), True",
+      "SparseCooperationStaircase.periodic_family": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q) (_ : d ^ q < SparseCooperationStaircase.budget (↑p / ↑q) d g), True",
+      "SparseCooperationStaircase.periodic_rigidity": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (m : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q) (_ : SparseCooperationStaircase.budget (↑p / ↑q) d g ≤ d ^ q) (_ : 0 < m), True",
+      "SparseCooperationStaircase.plateau_regularity": "∃ (g : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < g) (_ : 0 < p) (_ : p ≤ q) (_ : p.Coprime q), True",
+      "SparseCooperationStaircase.rational_plateau": "∃ (g : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < g) (_ : 0 < p) (_ : p ≤ q) (_ : p.Coprime q), True",
+      "SparseCooperationStaircase.reduction_bijection": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (m : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q) (_ : d + d ^ q < 1 ∨ SparseCooperationStaircase.budget (↑p / ↑q) d g < min (d ^ (q - 1)) (d ^ q + (d ^ q) ^ 2)) (_ : 0 < m), True",
+      "SparseCooperationStaircase.reduction_count": "∃ (d : ℝ) (g : ℝ) (p : ℕ) (q : ℕ) (m : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : 0 < p) (_ : p < q) (_ : p.Coprime q) (_ : SparseCooperationStaircase.f d g = ↑p / ↑q) (_ : d + d ^ q < 1 ∨ SparseCooperationStaircase.budget (↑p / ↑q) d g < min (d ^ (q - 1)) (d ^ q + (d ^ q) ^ 2)) (_ : 0 < m), True",
+      "SparseCooperationStaircase.staircase_formulas": "∃ (d : ℝ) (p : ℕ) (q : ℕ) (_ : 0 < d) (_ : d < 1) (_ : 0 < p) (_ : p ≤ q) (_ : p.Coprime q), True",
+      "SparseCooperationStaircase.sustainability_test": "∃ (G : SparseCooperationStaircase.Stage) (d : ℝ) (_ : 0 < d) (_ : d < 1) (x : ℕ → Bool), True",
+      "SparseCooperationStaircase.uniform_discrepancy": "∃ (d : ℝ) (g : ℝ) (H : ℕ) (_ : 0 < g) (_ : d ∈ SparseCooperationStaircase.Dom g) (_ : d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1) (x : ℕ → Bool) (t : ℕ) (l : ℕ) (_ : x t = true) (_ : ∀ (s : ℕ), t ≤ s → s ≤ t + l → x s = true → g ≤ SparseCooperationStaircase.V d x s) (_ : ∀ j ≤ l, SparseCooperationStaircase.cnt x t j ≤ ⌊↑j * SparseCooperationStaircase.f d g⌋₊), True",
+      "SparseCooperationStaircase.unit_gain_thresholds": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "SparseCooperationStaircase.variation_dichotomy": "∃ (g : ℝ) (s : ℝ) (α : ℝ) (β : ℝ) (_ : 0 < g) (_ : α ≤ β) (_ : Set.Icc α β ⊆ SparseCooperationStaircase.Dom g) (_ : ∃ x ∈ Set.Icc α β, ∃ y ∈ Set.Icc α β, SparseCooperationStaircase.f x g ≠ SparseCooperationStaircase.f y g), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SparseCooperationStaircase.alternating_play": "b1343b79d6855d8d0430230803c06eff209725225024c9c599773b9688739266",
+      "SparseCooperationStaircase.behavior_equivalence": "47c375eeae8287a8d953d9abdb707247b019dabb30e2ed39967a77c6a6b3f744",
+      "SparseCooperationStaircase.cc_indicator_criterion": "e68bcf881d7a659cfa389732bf3bf48e946cd85663ec06cc562da37faba2ebfa",
+      "SparseCooperationStaircase.concatenation_words": "9fc5b427d49d5a68910699e2ddcccbde99ab41bf7bdcfc6e6e2004bb29519f5f",
+      "SparseCooperationStaircase.cost_minimizer_dimension": "688defc00cd6c6e46472a4a0753c6e70d707924aebf388fbcfcd5fda3d61171b",
+      "SparseCooperationStaircase.counting_rate": "1a3e1d22344f97d494be2cd88e1d73f7d0a7fee7382cec5a032822b86a38932f",
+      "SparseCooperationStaircase.counting_sandwich": "7dc896e4538e68b4aeb37cdaa1f860e6b23f2ee6bf17af7db5b5bea31ec14ab9",
+      "SparseCooperationStaircase.deficit_bound": "f7ef6e887aae762321992a4971ae3307675f15da6650ac54032a8c2777b876ce",
+      "SparseCooperationStaircase.dimension_limiting_frequency": "20807672f63c75c3a3c979e7739afb2f945abb98743a115ca1a5c2a4ad84cabb",
+      "SparseCooperationStaircase.dimension_zero": "5332230933db15432cc80cf903b135ed130e747fe90442833b81b2e3e5f8602c",
+      "SparseCooperationStaircase.discontinuity_set": "d8250668d6f5f531c8e03ed3c54acbb140e9f7dbde6a7456ca95c11468b0f6ea",
+      "SparseCooperationStaircase.domain_characterization": "7fa6a05392152c954e4871ca037e5936555caf0f012b6bebc0b651f85b5fdf82",
+      "SparseCooperationStaircase.endpoint_dimension": "0fd39840ec5f294445e8ae25aacc2bb8710acdf79b423175fea4594095dab318",
+      "SparseCooperationStaircase.endpoint_jumps": "a0025528cf2064f6f691253524d8f2ac2c26d7db625d8c693928bfb6116a2a1a",
+      "SparseCooperationStaircase.every_nth_threshold": "8919c29cd5b658535977f9d51f5be8fe0527625ec53aa69ef7bb99fb25384e36",
+      "SparseCooperationStaircase.example_half": "1bf200ec647e8e8ab95d03490d87ea72b661ef2c190b2d5c6efb733415b27708",
+      "SparseCooperationStaircase.four_outcome_domain": "72ccb61d1150f41ade933fd060fe9431bb464304e18a4b2261b5f3c4bc2fc77a",
+      "SparseCooperationStaircase.frequency_characterization": "d4042fc69c856a623655fe65a81c18c26e767a541e6ddebf917e6dd38050b7c8",
+      "SparseCooperationStaircase.frequency_in_discount": "9d064a97cddd0782b1e217a5958d3187815acbeca78ada126a4ab77a2b901d87",
+      "SparseCooperationStaircase.gain_realization": "64395c0b6c769dcca6d84fe5500a2c902ed8fa9808ad6c148a77cfd78a264b82",
+      "SparseCooperationStaircase.interchanged_letters": "09c1c3fa8aa8f5237076063875b4ec38b2ce53b97b4c8897fd5f4e4d2a010ed9",
+      "SparseCooperationStaircase.interruption_threshold": "a54dc5056f7fc1ed8d9340d12510d323b29c5d7aedb61bbb3847cc7a719d2e00",
+      "SparseCooperationStaircase.irrational_levels": "b52bfaa8d22e1ff2adf83fba29b45c0dee25eb91fab7a73ba1ab888be9313a0e",
+      "SparseCooperationStaircase.large_denominator_jumps": "ae80307578925ec92cbcc9f8f93e48da19f452c09eef0fd74a2873fd8df964f9",
+      "SparseCooperationStaircase.least_cost": "5c1f9618fcc9feae583b230352980c1a370667e9e1e6edd012a967ac33d03b5c",
+      "SparseCooperationStaircase.least_frequency_pair": "950c214454c372d87049220ba638689df43074a53e40109926cce2a87a33c527",
+      "SparseCooperationStaircase.onset_asymptotics": "63cc0d73f49a251f24098f6385bb4093890d7d7f21a99266e0faf39e5b4aac5e",
+      "SparseCooperationStaircase.periodic_cost_minimizers": "149cb0ea54418642497140d2a174b09116c0bb28035aa610cd3fa7732f57559b",
+      "SparseCooperationStaircase.periodic_family": "9c21c08181b8a64d4194dcd83c9eb62fceaafd78ca1d55e62bee930dbd8a88aa",
+      "SparseCooperationStaircase.periodic_rigidity": "3684c6adb39fb790161f2db124afbf9e59cf882ce21b7e3dca078ecba574db37",
+      "SparseCooperationStaircase.plateau_regularity": "c3780cc51749caadda30ff752ed131db684acbe6ac95f92e559070397540cca9",
+      "SparseCooperationStaircase.rational_plateau": "c1161b57de4b320236a8fd344026e831584f84cae1eb517b93110a5965ce9be9",
+      "SparseCooperationStaircase.reduction_bijection": "70cb2b70411dff817606b190f4a0eda290900403a1c3eb374c75460e29a59d91",
+      "SparseCooperationStaircase.reduction_count": "6321eeb3496558ce08af30e7b1ac573cf4f579f1db9b75e81783c46bc4ab3070",
+      "SparseCooperationStaircase.staircase_formulas": "71e000b4ea2c1d36c3635af24e34c6d1efee9b29106ea1f66a615098265212c2",
+      "SparseCooperationStaircase.sustainability_test": "e8bbadfc3643581e0ac8e2a09ae3676fdea52a2716ab78f011ad785456e8ef5f",
+      "SparseCooperationStaircase.uniform_discrepancy": "d0b1721219414cb0b76961e03f202b11f434cbd94e2091933f32b1284e452f5a",
+      "SparseCooperationStaircase.unit_gain_thresholds": "5cd69abd92c7ee373862c83687af483d9011a40fd91b274c6fa8ad737a4db9d6",
+      "SparseCooperationStaircase.variation_dichotomy": "4667c84adb3e0133400d02cd39546cf9d097c78c5c1d569efc453f89c5d053bb"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SparseCooperationStaircase"
+}

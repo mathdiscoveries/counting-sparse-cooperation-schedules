@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma"
+  description: "In the repeated prisoner's dilemma with perfect monitoring and discount factor d, consider subgame-perfect paths of mutual cooperation and mutual defection other than perpetual defection. The least cooperation frequency is a continuous staircase in d, constant on a closed interval for each rational value. The package proves that at each rational value below one the exponential growth rate of the periodic minimizing schedules determines the Hausdorff dimension of the set of all minimizers, with explicit two-sided bounds, and that an exact reduction of the periodic counts holds under either of two stated inequalities. On each closed plateau the dimension is continuous and nondecreasing; it is positive at the right endpoint of a plateau below one and tends to zero just to the right. Its s-variation on a compact interval where the frequency is nonconstant is finite exactly for s > 2. The dimension and domain results extend to all four outcomes when T + S <= 2P. https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["econ.TH", "math.DS"]
+  msc2020: ["91A20", "37B10", "28A80"]
+
+sources:
+  - title: "Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules"
+    type: paper
+    location: "https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Source finding for the 39 compared theorems (C1-C39). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Fractal geometry of equilibrium payoffs in discounted supergames"
+    authors:
+      - "Kimmo Berg"
+      - "Mitri Kitti"
+    id: "https://doi.org/10.1142/S0218348X14500169"
+    type: paper
+    location: "https://doi.org/10.1142/S0218348X14500169"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies the Hausdorff dimension of equilibrium payoff sets in discounted 2x2 supergames, that is of sets of payoffs in the plane and not of sets of paths of least cooperation. The manuscript compares the preprint. None of its results is used as a hypothesis."
+  - title: "Equilibrium paths in discounted supergames"
+    authors:
+      - "Kimmo Berg"
+      - "Mitri Kitti"
+    id: "https://doi.org/10.1016/j.dam.2019.01.026"
+    type: paper
+    location: "https://doi.org/10.1016/j.dam.2019.01.026"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Describes pure-strategy equilibrium paths in discounted supergames by directed multigraphs. The manuscript compares the preprint. None of its results is used as a hypothesis."
+  - title: "Rotation number of interval contracted rotations"
+    authors: ["Michel Laurent", "Arnaldo Nogueira"]
+    id: "arXiv:1704.05130"
+    type: paper
+    location: "https://arxiv.org/abs/1704.05130"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The comparison uses Theorem 3 in the full text of arXiv:1704.05130 for the translation intervals at fixed contraction."
+  - title: "The beta-transformation with a hole at 0"
+    authors:
+      - "Charlene Kalle"
+      - "Derong Kong"
+      - "Niels Langeveld"
+      - "Wenxia Li"
+    id: "Ergodic Theory and Dynamical Systems 40(9) (2020), 2482-2514"
+    type: paper
+    location: "Ergodic Theory and Dynamical Systems 40(9) (2020), 2482-2514"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies a staircase formed by the Hausdorff dimension of survivor sets of the beta-transformation. The background comparison checks Theorem 1(2) in arXiv:1803.07338. None of its results is used as a hypothesis."
+  - title: "On a Devil's staircase associated to the joint spectral radii of a family of pairs of matrices"
+    authors:
+      - "Ian D. Morris"
+      - "Nikita Sidorov"
+    id: "arXiv:1107.3506"
+    type: paper
+    location: "arXiv:1107.3506; Journal of the European Mathematical Society (2013)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies a staircase with rational plateaus and a zero-dimensional set of irrational parameters for extremal matrix products. The comparison uses Theorem 2.3 in the full text of arXiv:1107.3506. None of its results is used as a hypothesis."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 39 compared theorems (C1-C39) are proved in Lean 4 with Mathlib,
+    without external hypotheses. Solution.lean and the
+    SparseCooperationStaircase library contain no sorry and no native_decide,
+    and use standard axioms only. Challenge.lean intentionally holds 39
+    comparator sorry placeholders. The exact reduction (C19, C20) is proved
+    under either of two stated inequalities, and the four-outcome results
+    (C29-C33) under T + S <= 2P. Periodic counting makes no claim at
+    irrational least frequencies.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "The human author selected the problem scope, operated the automated workflow, and curated the repository; AI systems carried out the mathematical work and the Lean 4 formalization. Palomar Comparator verification has not yet taken place."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. The human author did not manually write or referee the proofs. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None in the 39 compared statements; zero external hypotheses. C17 is stated without the condition H >= q, and C27 for compact subsets and not only compact intervals; both are stronger than the source. C28 extends the positive-exponent question to real s. For zero increments Real.rpow gives one at s = 0 and zero for every other s, including negative s."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    The automated statement-fidelity assessment recorded in
+    SparseCooperationStaircase/fidelity.json compared all 39 formal
+    theorem statements and their definitions against the informal claims.
+    The comparator in the archived fidelity scope note is the local
+    specification comparator, whose 68 definition entries are recorded
+    in receipt.json. The Palomar selection in comparator.json comprises
+    39 theorems and zero standalone definitions. For the dimension lower
+    bound the written proof uses uniform block masses and CoverDim.lean
+    uses a Hölder digit map. For variation the written proof counts coprime
+    pairs in dyadic bands and Variation.lean sums over prime denominators.
+    SparseCooperationStaircase/Sanity.lean holds tests of the definitions and
+    witnesses for the hypotheses. No human mathematician has yet refereed the
+    proof.
+
+alignment:
+  namespace: "SparseCooperationStaircase"
+  theorems:
+    - name: "sustainability_test"
+      informal: "For every stage game and 0 < d < 1, a schedule of CC and DD, written as a 0-1 sequence x, is the path of play of a subgame-perfect equilibrium in pure strategies if and only if V_t(x) = sum_{s>=1} d^s x_{t+s} >= g at every date t with x_t = 1."
+    - name: "behavior_equivalence"
+      informal: "For every stage game, 0 < d < 1 and path over all four outcomes, the path has probability one at every date under some subgame-perfect equilibrium in behaviour strategies if and only if it is the path of play of a subgame-perfect equilibrium in pure strategies."
+    - name: "gain_realization"
+      informal: "A real number g is the normalized gain (T-R)/(R-P) of some stage game with T + S <= 2P if and only if g > 0."
+    - name: "domain_characterization"
+      informal: "For g > 0 and 0 < d < 1, some schedule other than perpetual DD passes the test of C1 if and only if d lies in D_g = [g/(1+g), 1)."
+    - name: "every_nth_threshold"
+      informal: "For g > 0, 0 < d < 1 and s < n, cooperation exactly at the dates congruent to s mod n passes the test if and only if d >= (g/(1+g))^(1/n)."
+    - name: "interruption_threshold"
+      informal: "For 0 < d < 1, some schedule that passes the test has a DD after a CC if and only if d^2/(1-d) >= g."
+    - name: "unit_gain_thresholds"
+      informal: "At g = 1, permanent cooperation passes the test if and only if d >= 1/2, and some schedule that passes has a DD after a CC if and only if d >= (sqrt(5)-1)/2."
+    - name: "frequency_characterization"
+      informal: "For g > 0 and d in D_g, the infimum f(d,g) of the lower cooperation frequencies is the least a in (0,1] with U(a,d) = sum_{k>=1} d^ceil(k/a) >= g. It is attained by a schedule with an actual limiting frequency. For 0 < a <= 1, f = a if and only if L(a,d) <= g <= U(a,d), where L(a,d) is the limit of U from the left in a."
+    - name: "frequency_in_discount"
+      informal: "For fixed g > 0, d -> f(d,g) is continuous and nonincreasing on D_g and maps D_g onto (0,1]."
+    - name: "rational_plateau"
+      informal: "For g > 0 and a reduced fraction 0 < p/q <= 1, the set of d in D_g with f(d,g) = p/q is a closed interval [l,r] with l < r, U(p/q,l) = g and L(p/q,r) = g."
+    - name: "staircase_formulas"
+      informal: "For 0 < d < 1 and a reduced fraction 0 < p/q <= 1, U(p/q,d) = (sum_{k=1}^p d^ceil(kq/p))/(1-d^q) and L(p/q,d) = U(p/q,d) - (1-d)d^q/(1-d^q)."
+    - name: "irrational_levels"
+      informal: "For g > 0, each irrational a in (0,1] is the value of f at exactly one d in D_g, and the set of d in D_g with irrational f(d,g) has Hausdorff dimension zero."
+    - name: "dimension_limiting_frequency"
+      informal: "For g > 0 and d in D_g, the set M of schedules attaining f and its subset M_0 with an actual limiting frequency both have Hausdorff dimension h/log 2, for the distance 2^(-j) at the first differing date j."
+    - name: "dimension_zero"
+      informal: "For g > 0 and d in D_g, h(d,g) = 0 if f(d,g) is irrational or equal to 1."
+    - name: "counting_rate"
+      informal: "Let g > 0, d in D_g, f(d,g) = p/q < 1 reduced, r = d^q and B = (U(p/q,d)-g)/(1-d). Then 0 <= B <= r/(1-r), log(P_{mq})/(mq) tends to h as m tends to infinity, and h > 0 if and only if B > r. Here P_n is the number of binary words of length n whose infinite repetition lies in M."
+    - name: "counting_sandwich"
+      informal: "In the setting of C15 let n be a positive multiple of q and H >= q an integer with d^H((1-d)^(-1)+(1-d)^(-2)) < 1, and put C_n = (n+2)^2 2^(2H+q+2). Then A_n/C_n <= min(P_n, e^{nh}) <= max(P_n, e^{nh}) <= C_n A_n, where A_n counts the strings x_1..x_n with x_1+...+x_j <= floor(jp/q) for 1 <= j <= n that pass the test at every one from date 0 to n when x_0 = 1 and x_i = 1 for i > n."
+    - name: "concatenation_words"
+      informal: "In the setting of C16, without needing H >= q, there is a set of at least A_n/C_n distinct words of length n, each with np/q ones, all of whose infinite concatenations lie in M_0. If g < U(p/q,d), there is one mu > 0 with V_t >= g + mu at every one of every such concatenation."
+    - name: "interchanged_letters"
+      informal: "For 0 < p < q and every j >= 0, the floor word w_i = floor(ip/q) - floor((i-1)p/q) has w_{jq} = 1 and w_{jq+1} = 0."
+    - name: "reduction_bijection"
+      informal: "In the setting of C15 suppose d + r < 1 or B < min(d^(q-1), r+r^2), and let m >= 1 and b = r/(1-r) - B. Send a word y of length m and a shift s in {0,...,q-1} to the word of length mq read from date s of the floor word in which the letters 10 at jq, jq+1 are interchanged for every j with y_j = 0, y repeated periodically. This is a bijection from the pairs with y nonzero and sum_{k>=1} r^k y_{j+k} >= b at every y_j = 1 onto the words of length mq whose repetition lies in M."
+    - name: "reduction_count"
+      informal: "Under the hypotheses of C19, P_{mq} = q Q_m(r,b), where Q_m(r,b) counts the nonzero words y of length m with sum_{k>=1} r^k y_{j+k} >= b at every y_j = 1, y repeated periodically."
+    - name: "onset_asymptotics"
+      informal: "Fix 0 < d < 1 and a reduced fraction 0 < p/q < 1. As g increases to U(p/q,d) - (1-d)d^q, epsilon = B - r decreases to 0, d stays in D_g with f(d,g) = p/q, and h is asymptotically equivalent to log(M)/(qM) with M = log(1/epsilon)/log(1/r)."
+    - name: "plateau_regularity"
+      informal: "For g > 0 and a reduced fraction 0 < p/q <= 1, d -> h(d,g) is continuous and nondecreasing on the closed plateau where f(d,g) = p/q."
+    - name: "discontinuity_set"
+      informal: "For g > 0, d -> h(d,g) on D_g is discontinuous at d if and only if d is the right endpoint of a plateau p/q < 1."
+    - name: "endpoint_jumps"
+      informal: "At the right endpoint d of a plateau p/q < 1, h(d,g) > 0, the limit of h from the left is h(d,g), and the limit from the right is 0."
+    - name: "endpoint_dimension"
+      informal: "At the right endpoint d of a plateau p/q < 1 with d + d^q < 1, h(d,g) = (log 2)/q and P_{mq} = q(2^m - 1) for every m >= 1."
+    - name: "example_half"
+      informal: "For (T,R,P,S) = (8,7,1,-6) and d = 1/2, f = 1/2, the minimizers have Hausdorff dimension 1/2, P_{2m} = 2(2^m - 1) for every m >= 1, and h tends to 0 as d decreases to 1/2."
+    - name: "large_denominator_jumps"
+      informal: "For g > 0 and a compact subset K of D_g there is N such that for every reduced p/q < 1 with q >= N whose plateau has its right endpoint d in K, h(d,g) = (log 2)/q and P_{mq} = q(2^m - 1) for every m >= 1."
+    - name: "variation_dichotomy"
+      informal: "For g > 0, real s and a compact interval I in D_g on which f is nonconstant, the supremum over finite increasing samples in I of the sums of |h(d_i,g) - h(d_{i-1},g)|^s is finite if and only if s > 2."
+    - name: "four_outcome_domain"
+      informal: "If T + S <= 2P and 0 < d < 1, some subgame-perfect path over all four outcomes other than perpetual DD exists if and only if d lies in D_g."
+    - name: "least_frequency_pair"
+      informal: "If T + S <= 2P and d lies in D_g, (f,f) is attained and is the componentwise least pair of individual lower cooperation frequencies over the subgame-perfect paths over all four outcomes other than perpetual DD."
+    - name: "least_cost"
+      informal: "Let the cost of a date be half the number of cooperators. If T + S <= 2P and d lies in D_g, the minimum lower average cost over the paths of C30 is attained and equals f(d,g)."
+    - name: "cost_minimizer_dimension"
+      informal: "If T + S <= 2P and d lies in D_g, the paths of least lower average cost and those among them whose average cost converges both have Hausdorff dimension h/log 2 in the first-difference metric."
+    - name: "periodic_cost_minimizers"
+      informal: "If T + S <= 2P, d lies in D_g and n >= 1, a path of period n has least lower average cost if and only if it is the CC/DD path of a schedule in M of period n."
+    - name: "cc_indicator_criterion"
+      informal: "The indicator of CC along every subgame-perfect path over four outcomes other than perpetual DD is a nonzero schedule that is itself the path of a subgame-perfect equilibrium, for every 0 < d < 1, if and only if T + S <= 2P."
+    - name: "alternating_play"
+      informal: "If T + S > 2P, then 0 < (P-S)/(T-P) < 1, and for every d with (P-S)/(T-P) <= d < 1 the alternation CD, DC, CD, ... is a path of a subgame-perfect equilibrium other than perpetual DD."
+    - name: "deficit_bound"
+      informal: "Let 0 < d < 1, 0 < a <= 1, F_t(j) = x_{t+1}+...+x_{t+j} and B = (U(a,d)-g)/(1-d). If V_t(x) >= g and F_t(l) <= floor(la), then sum_{j=1}^l d^j (floor(ja) - F_t(j)) <= B + d^(l+1)/(1-d)^2."
+    - name: "uniform_discrepancy"
+      informal: "Let g > 0, d in D_g, a = f(d,g) and let H be a natural number with d^H((1-d)^(-1)+(1-d)^(-2)) < 1. For every stretch, of any length l, that starts after a one at t, satisfies F_t(j) = x_{t+1}+...+x_{t+j} <= floor(ja) for j <= l and passes the test at its ones from t to t+l, F_t(l) - la >= -(H+2)."
+    - name: "periodic_rigidity"
+      informal: "In the setting of C15 suppose B <= r, equality included, and let m >= 1. The words of length mq whose infinite repetition lies in M are exactly the q phases of the floor word of slope p/q, so P_{mq} = q, and for each of them a shift by k leaves the repetition unchanged if and only if q divides k."
+    - name: "periodic_family"
+      informal: "In the setting of C15 suppose B > r. Then some integer k >= 2 satisfies r/(1-r^k) <= B, and for every such k and every positive multiple m of k, P_{mq} >= 2^(m/k)."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. No background source is used as an axiom or
+  external hypothesis; the reading depth of each is stated in its note.

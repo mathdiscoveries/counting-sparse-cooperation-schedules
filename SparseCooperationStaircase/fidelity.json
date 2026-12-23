@@ -1,0 +1,1473 @@
+{
+  "schema_version": 2,
+  "discipline": "econ-finance",
+  "sources_sha256": "5dd8f3a0bca988994e62ef64246ae767b6f88491f71ccdd8c9ac21572068ad97",
+  "scope": {
+    "axiom_reports": 466,
+    "specification_definitions": 68,
+    "compared_theorems": 39,
+    "supporting": 427,
+    "note": "Verify.lean queries 39 compared theorems and 427 supporting results. The comparator checks 68 definition entries. The packet exposes 57 model declarations. The 129 trusted definition entries and the 166 separate sanity checks are not additional standalone queries in Verify.lean. Claim counts use the 39 numbered results only."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "For every stage game and 0 < d < 1, a schedule of CC and DD, written as a 0-1 sequence x, is the path of play of a subgame-perfect equilibrium in pure strategies if and only if V_t(x) = sum_{s>=1} d^s x_{t+s} >= g at every date t with x_t = 1.",
+      "lean_theorem": "SparseCooperationStaircase.sustainability_test",
+      "lean_statement_sha256": "e8bbadfc3643581e0ac8e2a09ae3676fdea52a2716ab78f011ad785456e8ef5f",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.sustainability_test_nonvacuous",
+      "justification": "The iff tests every one and keeps the all-zero schedule in the equivalence. Nontriviality enters only in Admissible."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For every stage game, 0 < d < 1 and path over all four outcomes, the path has probability one at every date under some subgame-perfect equilibrium in behaviour strategies if and only if it is the path of play of a subgame-perfect equilibrium in pure strategies.",
+      "lean_theorem": "SparseCooperationStaircase.behavior_equivalence",
+      "lean_statement_sha256": "47c375eeae8287a8d953d9abdb707247b019dabb30e2ed39967a77c6a6b3f744",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.behavior_equivalence_nonvacuous",
+      "justification": "The same profile of strategies must realize every prescribed prefix with conditional probability one, for any of the four outcomes."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "A real number g is the normalized gain (T-R)/(R-P) of some stage game with T + S <= 2P if and only if g > 0.",
+      "lean_theorem": "SparseCooperationStaircase.gain_realization",
+      "lean_statement_sha256": "64395c0b6c769dcca6d84fe5500a2c902ed8fa9808ad6c148a77cfd78a264b82",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The existence quantifier includes the weak total-payoff constraint. The reverse implication gives positivity for every realized gain."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "For g > 0 and 0 < d < 1, some schedule other than perpetual DD passes the test of C1 if and only if d lies in D_g = [g/(1+g), 1).",
+      "lean_theorem": "SparseCooperationStaircase.domain_characterization",
+      "lean_statement_sha256": "7fa6a05392152c954e4871ca037e5936555caf0f012b6bebc0b651f85b5fdf82",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.domain_characterization_nonvacuous",
+      "justification": "The existential requires a one, and the threshold belongs to the domain while one does not."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For g > 0, 0 < d < 1 and s < n, cooperation exactly at the dates congruent to s mod n passes the test if and only if d >= (g/(1+g))^(1/n).",
+      "lean_theorem": "SparseCooperationStaircase.every_nth_threshold",
+      "lean_statement_sha256": "8919c29cd5b658535977f9d51f5be8fe0527625ec53aa69ef7bb99fb25384e36",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.every_nth_threshold_nonvacuous",
+      "justification": "Every starting phase is allowed. The bound on s excludes zero period and the threshold includes equality."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For 0 < d < 1, some schedule that passes the test has a DD after a CC if and only if d^2/(1-d) >= g.",
+      "lean_theorem": "SparseCooperationStaircase.interruption_threshold",
+      "lean_statement_sha256": "a54dc5056f7fc1ed8d9340d12510d323b29c5d7aedb61bbb3847cc7a719d2e00",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.interruption_threshold_nonvacuous",
+      "justification": "The earlier one and later zero need not be adjacent. The result also holds for nonpositive gain."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "At g = 1, permanent cooperation passes the test if and only if d >= 1/2, and some schedule that passes has a DD after a CC if and only if d >= (sqrt(5)-1)/2.",
+      "lean_theorem": "SparseCooperationStaircase.unit_gain_thresholds",
+      "lean_statement_sha256": "5cd69abd92c7ee373862c83687af483d9011a40fd91b274c6fa8ad737a4db9d6",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.unit_gain_thresholds_nonvacuous",
+      "justification": "Both iff statements use the common discount assumptions and include their lower thresholds."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "For g > 0 and d in D_g, the infimum f(d,g) of the lower cooperation frequencies is the least a in (0,1] with U(a,d) = sum_{k>=1} d^ceil(k/a) >= g. It is attained by a schedule with an actual limiting frequency. For 0 < a <= 1, f = a if and only if L(a,d) <= g <= U(a,d), where L(a,d) is the limit of U from the left in a.",
+      "lean_theorem": "SparseCooperationStaircase.frequency_characterization",
+      "lean_statement_sha256": "d4042fc69c856a623655fe65a81c18c26e767a541e6ddebf917e6dd38050b7c8",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.frequency_characterization_nonvacuous",
+      "justification": "IsLeast, nonemptiness of the convergent subset and the closed two-sided test are separate conjuncts."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "For fixed g > 0, d -> f(d,g) is continuous and nonincreasing on D_g and maps D_g onto (0,1].",
+      "lean_theorem": "SparseCooperationStaircase.frequency_in_discount",
+      "lean_statement_sha256": "9d064a97cddd0782b1e217a5958d3187815acbeca78ada126a4ab77a2b901d87",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.frequency_in_discount_nonvacuous",
+      "justification": "Continuity and monotonicity are relative to the domain. The image is exactly the half-open slope interval."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "For g > 0 and a reduced fraction 0 < p/q <= 1, the set of d in D_g with f(d,g) = p/q is a closed interval [l,r] with l < r, U(p/q,l) = g and L(p/q,r) = g.",
+      "lean_theorem": "SparseCooperationStaircase.rational_plateau",
+      "lean_statement_sha256": "c1161b57de4b320236a8fd344026e831584f84cae1eb517b93110a5965ce9be9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.rational_plateau_nonvacuous",
+      "justification": "Set equality identifies the entire level. Both endpoints belong to the domain and satisfy the specified distinct coordinate equations."
+    },
+    {
+      "id": "C11",
+      "informal_statement": "For 0 < d < 1 and a reduced fraction 0 < p/q <= 1, U(p/q,d) = (sum_{k=1}^p d^ceil(kq/p))/(1-d^q) and L(p/q,d) = U(p/q,d) - (1-d)d^q/(1-d^q).",
+      "lean_theorem": "SparseCooperationStaircase.staircase_formulas",
+      "lean_statement_sha256": "71e000b4ea2c1d36c3635af24e34c6d1efee9b29106ea1f66a615098265212c2",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.staircase_formulas_nonvacuous",
+      "justification": "The sum includes k=p and the jump is subtracted at the same discount, including p=q=1."
+    },
+    {
+      "id": "C12",
+      "informal_statement": "For g > 0, each irrational a in (0,1] is the value of f at exactly one d in D_g, and the set of d in D_g with irrational f(d,g) has Hausdorff dimension zero.",
+      "lean_theorem": "SparseCooperationStaircase.irrational_levels",
+      "lean_statement_sha256": "b52bfaa8d22e1ff2adf83fba29b45c0dee25eb91fab7a73ba1ab888be9313a0e",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.irrational_levels_nonvacuous",
+      "justification": "The level is a singleton and the entire exceptional discount set has dimension zero on the real line."
+    },
+    {
+      "id": "C13",
+      "informal_statement": "For g > 0 and d in D_g, the set M of schedules attaining f and its subset M_0 with an actual limiting frequency both have Hausdorff dimension h/log 2, for the distance 2^(-j) at the first differing date j.",
+      "lean_theorem": "SparseCooperationStaircase.dimension_limiting_frequency",
+      "lean_statement_sha256": "20807672f63c75c3a3c979e7739afb2f945abb98743a115ca1a5c2a4ad84cabb",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.dimension_limiting_frequency_nonvacuous",
+      "justification": "Both equalities use the first-difference metric. The finite alphabet estimate justifies the real conversion."
+    },
+    {
+      "id": "C14",
+      "informal_statement": "For g > 0 and d in D_g, h(d,g) = 0 if f(d,g) is irrational or equal to 1.",
+      "lean_theorem": "SparseCooperationStaircase.dimension_zero",
+      "lean_statement_sha256": "5332230933db15432cc80cf903b135ed130e747fe90442833b81b2e3e5f8602c",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.dimension_zero_nonvacuous",
+      "justification": "The disjunction includes slope one separately from all irrational slopes."
+    },
+    {
+      "id": "C15",
+      "informal_statement": "Let g > 0, d in D_g, f(d,g) = p/q < 1 reduced, r = d^q and B = (U(p/q,d)-g)/(1-d). Then 0 <= B <= r/(1-r), log(P_{mq})/(mq) tends to h as m tends to infinity, and h > 0 if and only if B > r. Here P_n is the number of binary words of length n whose infinite repetition lies in M.",
+      "lean_theorem": "SparseCooperationStaircase.counting_rate",
+      "lean_statement_sha256": "1a3e1d22344f97d494be2cd88e1d73f7d0a7fee7382cec5a032822b86a38932f",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.counting_rate_nonvacuous",
+      "justification": "The budget bounds are closed. The rate uses all multiples mq and positivity begins strictly above r."
+    },
+    {
+      "id": "C16",
+      "informal_statement": "In the setting of C15 let n be a positive multiple of q and H >= q an integer with d^H((1-d)^(-1)+(1-d)^(-2)) < 1, and put C_n = (n+2)^2 2^(2H+q+2). Then A_n/C_n <= min(P_n, e^{nh}) <= max(P_n, e^{nh}) <= C_n A_n, where A_n counts the strings x_1..x_n with x_1+...+x_j <= floor(jp/q) for 1 <= j <= n that pass the test at every one from date 0 to n when x_0 = 1 and x_i = 1 for i > n.",
+      "lean_theorem": "SparseCooperationStaircase.counting_sandwich",
+      "lean_statement_sha256": "7dc896e4538e68b4aeb37cdaa1f860e6b23f2ee6bf17af7db5b5bea31ec14ab9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.counting_sandwich_nonvacuous",
+      "justification": "All three inequalities hold for every positive q-multiple and every H satisfying both scale conditions."
+    },
+    {
+      "id": "C17",
+      "informal_statement": "In the setting of C16, without needing H >= q, there is a set of at least A_n/C_n distinct words of length n, each with np/q ones, all of whose infinite concatenations lie in M_0. If g < U(p/q,d), there is one mu > 0 with V_t >= g + mu at every one of every such concatenation.",
+      "lean_theorem": "SparseCooperationStaircase.concatenation_words",
+      "lean_statement_sha256": "9fc5b427d49d5a68910699e2ddcccbde99ab41bf7bdcfc6e6e2004bb29519f5f",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.concatenation_words_nonvacuous",
+      "justification": "The numerical condition remains without H≥q. One common positive margin precedes both the choice of concatenation and the date."
+    },
+    {
+      "id": "C18",
+      "informal_statement": "For 0 < p < q and every j >= 0, the floor word w_i = floor(ip/q) - floor((i-1)p/q) has w_{jq} = 1 and w_{jq+1} = 0.",
+      "lean_theorem": "SparseCooperationStaircase.interchanged_letters",
+      "lean_statement_sha256": "09c1c3fa8aa8f5237076063875b4ec38b2ce53b97b4c8897fd5f4e4d2a010ed9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.interchanged_letters_nonvacuous",
+      "justification": "The initial pair is included and no coprimality premise is added."
+    },
+    {
+      "id": "C19",
+      "informal_statement": "In the setting of C15 suppose d + r < 1 or B < min(d^(q-1), r+r^2), and let m >= 1 and b = r/(1-r) - B. Send a word y of length m and a shift s in {0,...,q-1} to the word of length mq read from date s of the floor word in which the letters 10 at jq, jq+1 are interchanged for every j with y_j = 0, y repeated periodically. This is a bijection from the pairs with y nonzero and sum_{k>=1} r^k y_{j+k} >= b at every y_j = 1 onto the words of length mq whose repetition lies in M.",
+      "lean_theorem": "SparseCooperationStaircase.reduction_bijection",
+      "lean_statement_sha256": "70cb2b70411dff817606b190f4a0eda290900403a1c3eb374c75460e29a59d91",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.reduction_bijection_nonvacuous",
+      "justification": "BijOn uses the disjunction of strict cutoffs, a nonzero grid word and every forward phase. The repetition handles wraparound."
+    },
+    {
+      "id": "C20",
+      "informal_statement": "Under the hypotheses of C19, P_{mq} = q Q_m(r,b), where Q_m(r,b) counts the nonzero words y of length m with sum_{k>=1} r^k y_{j+k} >= b at every y_j = 1, y repeated periodically.",
+      "lean_theorem": "SparseCooperationStaircase.reduction_count",
+      "lean_statement_sha256": "6321eeb3496558ce08af30e7b1ac573cf4f579f1db9b75e81783c46bc4ab3070",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.reduction_count_nonvacuous",
+      "justification": "The product counts actual words with the factor q under precisely the same alternative hypotheses."
+    },
+    {
+      "id": "C21",
+      "informal_statement": "Fix 0 < d < 1 and a reduced fraction 0 < p/q < 1. As g increases to U(p/q,d) - (1-d)d^q, epsilon = B - r decreases to 0, d stays in D_g with f(d,g) = p/q, and h is asymptotically equivalent to log(M)/(qM) with M = log(1/epsilon)/log(1/r).",
+      "lean_theorem": "SparseCooperationStaircase.onset_asymptotics",
+      "lean_statement_sha256": "63cc0d73f49a251f24098f6385bb4093890d7d7f21a99266e0faf39e5b4aac5e",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.onset_asymptotics_nonvacuous",
+      "justification": "The left approach in g yields positive ε tending to zero, eventual plateau membership and equivalence with the full qM normalization."
+    },
+    {
+      "id": "C22",
+      "informal_statement": "For g > 0 and a reduced fraction 0 < p/q <= 1, d -> h(d,g) is continuous and nondecreasing on the closed plateau where f(d,g) = p/q.",
+      "lean_theorem": "SparseCooperationStaircase.plateau_regularity",
+      "lean_statement_sha256": "c3780cc51749caadda30ff752ed131db684acbe6ac95f92e559070397540cca9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.plateau_regularity_nonvacuous",
+      "justification": "Both properties are relative to the entire rational level, including its endpoints and slope one when applicable."
+    },
+    {
+      "id": "C23",
+      "informal_statement": "For g > 0, d -> h(d,g) on D_g is discontinuous at d if and only if d is the right endpoint of a plateau p/q < 1.",
+      "lean_theorem": "SparseCooperationStaircase.discontinuity_set",
+      "lean_statement_sha256": "d8250668d6f5f531c8e03ed3c54acbb140e9f7dbde6a7456ca95c11468b0f6ea",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.discontinuity_set_nonvacuous",
+      "justification": "Failure of relative continuity is equivalent to being greatest on a reduced proper level."
+    },
+    {
+      "id": "C24",
+      "informal_statement": "At the right endpoint d of a plateau p/q < 1, h(d,g) > 0, the limit of h from the left is h(d,g), and the limit from the right is 0.",
+      "lean_theorem": "SparseCooperationStaircase.endpoint_jumps",
+      "lean_statement_sha256": "a0025528cf2064f6f691253524d8f2ac2c26d7db625d8c693928bfb6116a2a1a",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.endpoint_jumps_nonvacuous",
+      "justification": "The positive endpoint value agrees with the left limit, and the right limit is zero."
+    },
+    {
+      "id": "C25",
+      "informal_statement": "At the right endpoint d of a plateau p/q < 1 with d + d^q < 1, h(d,g) = (log 2)/q and P_{mq} = q(2^m - 1) for every m >= 1.",
+      "lean_theorem": "SparseCooperationStaircase.endpoint_dimension",
+      "lean_statement_sha256": "0fd39840ec5f294445e8ae25aacc2bb8710acdf79b423175fea4594095dab318",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.endpoint_dimension_nonvacuous",
+      "justification": "The strict extra inequality guards both the height and the formula for every positive m."
+    },
+    {
+      "id": "C26",
+      "informal_statement": "For (T,R,P,S) = (8,7,1,-6) and d = 1/2, f = 1/2, the minimizers have Hausdorff dimension 1/2, P_{2m} = 2(2^m - 1) for every m >= 1, and h tends to 0 as d decreases to 1/2.",
+      "lean_theorem": "SparseCooperationStaircase.example_half",
+      "lean_statement_sha256": "1bf200ec647e8e8ab95d03490d87ea72b661ef2c190b2d5c6efb733415b27708",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The payoff tuple gives gain 1/6. The right limit concerns h, and the dimension follows by constant rescaling."
+    },
+    {
+      "id": "C27",
+      "informal_statement": "For g > 0 and a compact subset K of D_g there is N such that for every reduced p/q < 1 with q >= N whose plateau has its right endpoint d in K, h(d,g) = (log 2)/q and P_{mq} = q(2^m - 1) for every m >= 1.",
+      "lean_theorem": "SparseCooperationStaircase.large_denominator_jumps",
+      "lean_statement_sha256": "ae80307578925ec92cbcc9f8f93e48da19f452c09eef0fd74a2873fd8df964f9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.large_denominator_jumps_nonvacuous",
+      "justification": "A single threshold works for the whole compact set. The endpoint is greatest on its full level."
+    },
+    {
+      "id": "C28",
+      "informal_statement": "For g > 0, real s and a compact interval I in D_g on which f is nonconstant, the supremum over finite increasing samples in I of the sums of |h(d_i,g) - h(d_{i-1},g)|^s is finite if and only if s > 2.",
+      "lean_theorem": "SparseCooperationStaircase.variation_dichotomy",
+      "lean_statement_sha256": "4667c84adb3e0133400d02cd39546cf9d097c78c5c1d569efc453f89c5d053bb",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.variation_dichotomy_nonvacuous",
+      "justification": "All real exponents use Real.rpow. The target range s>0 is included and divergence covers the critical value two."
+    },
+    {
+      "id": "C29",
+      "informal_statement": "If T + S <= 2P and 0 < d < 1, some subgame-perfect path over all four outcomes other than perpetual DD exists if and only if d lies in D_g.",
+      "lean_theorem": "SparseCooperationStaircase.four_outcome_domain",
+      "lean_statement_sha256": "72ccb61d1150f41ade933fd060fe9431bb464304e18a4b2261b5f3c4bc2fc77a",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.four_outcome_domain_nonvacuous",
+      "justification": "All four outcomes remain available at equality in the payoff restriction, and perpetual DD alone is excluded from sustainable paths."
+    },
+    {
+      "id": "C30",
+      "informal_statement": "If T + S <= 2P and d lies in D_g, (f,f) is attained and is the componentwise least pair of individual lower cooperation frequencies over the subgame-perfect paths over all four outcomes other than perpetual DD.",
+      "lean_theorem": "SparseCooperationStaircase.least_frequency_pair",
+      "lean_statement_sha256": "950c214454c372d87049220ba638689df43074a53e40109926cce2a87a33c527",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.least_frequency_pair_nonvacuous",
+      "justification": "IsLeast uses product order and membership in the image, giving simultaneous attainment."
+    },
+    {
+      "id": "C31",
+      "informal_statement": "Let the cost of a date be half the number of cooperators. If T + S <= 2P and d lies in D_g, the minimum lower average cost over the paths of C30 is attained and equals f(d,g).",
+      "lean_theorem": "SparseCooperationStaircase.least_cost",
+      "lean_statement_sha256": "5c1f9618fcc9feae583b230352980c1a370667e9e1e6edd012a967ac33d03b5c",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.least_cost_nonvacuous",
+      "justification": "The image minimum concerns the liminf of averages of datewise cost and includes an attaining path."
+    },
+    {
+      "id": "C32",
+      "informal_statement": "If T + S <= 2P and d lies in D_g, the paths of least lower average cost and those among them whose average cost converges both have Hausdorff dimension h/log 2 in the first-difference metric.",
+      "lean_theorem": "SparseCooperationStaircase.cost_minimizer_dimension",
+      "lean_statement_sha256": "688defc00cd6c6e46472a4a0753c6e70d707924aebf388fbcfcd5fda3d61171b",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.cost_minimizer_dimension_nonvacuous",
+      "justification": "Both dimensions concern full profile paths. Convergence in the second set concerns average cost only."
+    },
+    {
+      "id": "C33",
+      "informal_statement": "If T + S <= 2P, d lies in D_g and n >= 1, a path of period n has least lower average cost if and only if it is the CC/DD path of a schedule in M of period n.",
+      "lean_theorem": "SparseCooperationStaircase.periodic_cost_minimizers",
+      "lean_statement_sha256": "149cb0ea54418642497140d2a174b09116c0bb28035aa610cd3fa7732f57559b",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.periodic_cost_minimizers_nonvacuous",
+      "justification": "The same positive period is used on both sides, without any least-period requirement."
+    },
+    {
+      "id": "C34",
+      "informal_statement": "The indicator of CC along every subgame-perfect path over four outcomes other than perpetual DD is a nonzero schedule that is itself the path of a subgame-perfect equilibrium, for every 0 < d < 1, if and only if T + S <= 2P.",
+      "lean_theorem": "SparseCooperationStaircase.cc_indicator_criterion",
+      "lean_statement_sha256": "e68bcf881d7a659cfa389732bf3bf48e946cd85663ec06cc562da37faba2ebfa",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.cc_indicator_criterion_nonvacuous",
+      "justification": "The iff encloses the universal discount and path property. It requires both a CC occurrence and sustainability of its binary encoding."
+    },
+    {
+      "id": "C35",
+      "informal_statement": "If T + S > 2P, then 0 < (P-S)/(T-P) < 1, and for every d with (P-S)/(T-P) <= d < 1 the alternation CD, DC, CD, ... is a path of a subgame-perfect equilibrium other than perpetual DD.",
+      "lean_theorem": "SparseCooperationStaircase.alternating_play",
+      "lean_statement_sha256": "b1343b79d6855d8d0430230803c06eff209725225024c9c599773b9688739266",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.alternating_play_nonvacuous",
+      "justification": "The interval includes its positive lower endpoint and excludes one. The first profile is CD."
+    },
+    {
+      "id": "C36",
+      "informal_statement": "Let 0 < d < 1, 0 < a <= 1, F_t(j) = x_{t+1}+...+x_{t+j} and B = (U(a,d)-g)/(1-d). If V_t(x) >= g and F_t(l) <= floor(la), then sum_{j=1}^l d^j (floor(ja) - F_t(j)) <= B + d^(l+1)/(1-d)^2.",
+      "lean_theorem": "SparseCooperationStaircase.deficit_bound",
+      "lean_statement_sha256": "f7ef6e887aae762321992a4971ae3307675f15da6650ac54032a8c2777b876ce",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.deficit_bound_nonvacuous",
+      "justification": "Only the terminal count bound is needed. The signed sum runs from one through the length, with error exponent one greater."
+    },
+    {
+      "id": "C37",
+      "informal_statement": "Let g > 0, d in D_g, a = f(d,g) and let H be a natural number with d^H((1-d)^(-1)+(1-d)^(-2)) < 1. For every stretch, of any length l, that starts after a one at t, satisfies F_t(j) = x_{t+1}+...+x_{t+j} <= floor(ja) for j <= l and passes the test at its ones from t to t+l, F_t(l) - la >= -(H+2).",
+      "lean_theorem": "SparseCooperationStaircase.uniform_discrepancy",
+      "lean_statement_sha256": "d0b1721219414cb0b76961e03f202b11f434cbd94e2091933f32b1284e452f5a",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.uniform_discrepancy_nonvacuous",
+      "justification": "All prefix bounds and tests through the last date are required. The count omits the origin and the test includes it."
+    },
+    {
+      "id": "C38",
+      "informal_statement": "In the setting of C15 suppose B <= r, equality included, and let m >= 1. The words of length mq whose infinite repetition lies in M are exactly the q phases of the floor word of slope p/q, so P_{mq} = q, and for each of them a shift by k leaves the repetition unchanged if and only if q divides k.",
+      "lean_theorem": "SparseCooperationStaircase.periodic_rigidity",
+      "lean_statement_sha256": "3684c6adb39fb790161f2db124afbf9e59cf882ce21b7e3dca078ecba574db37",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.periodic_rigidity_nonvacuous",
+      "justification": "The weak budget bound includes equality. Set equality, the phased count and the shift divisibility equivalence are all present."
+    },
+    {
+      "id": "C39",
+      "informal_statement": "In the setting of C15 suppose B > r. Then some integer k >= 2 satisfies r/(1-r^k) <= B, and for every such k and every positive multiple m of k, P_{mq} >= 2^(m/k).",
+      "lean_theorem": "SparseCooperationStaircase.periodic_family",
+      "lean_statement_sha256": "9c21c08181b8a64d4194dcd83c9eb62fceaafd78ca1d55e62bee930dbd8a88aa",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SparseCooperationStaircase.Sanity.periodic_family_nonvacuous",
+      "justification": "Existence of spacing is accompanied by the lower bound for every qualifying spacing and every positive multiple."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SparseCooperationStaircase.V",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — discounted cooperation tail",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Index s+1 starts strictly after t with weight d and uses the whole future."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Stage.gain",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — normalized deviation gain",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The payoff increase T−R is divided by the positive surplus R−P."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Stage",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — prisoner’s dilemma payoffs",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Four real numbers satisfy T > R > P > S. The relation between T+S and 2P is left to individual results."
+    },
+    {
+      "decl": "SparseCooperationStaircase.enc",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — binary schedule",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Duplicating each bit yields CC at a one and DD at a zero. Full profiles remain available separately."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Profile",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — simultaneous action pair",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each coordinate has two actions. True denotes cooperation and all four pairs occur in the type."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Sustainable",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — pure equilibrium realization",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One equilibrium strategy pair generates the entire specified path from the empty history."
+    },
+    {
+      "decl": "SparseCooperationStaircase.play",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — continuation play",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Iteration starts from the given public history, before either player observes the current action."
+    },
+    {
+      "decl": "SparseCooperationStaircase.hist",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — perfect monitoring",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two decisions use the same past. Appending their joint action preserves chronological order."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Strategy",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — pure contingent plan",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every finite list of observed profiles has an action, including histories away from equilibrium."
+    },
+    {
+      "decl": "SparseCooperationStaircase.IsSPE",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — subgame perfection in pure strategies",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Both inequalities quantify over every unilateral replacement strategy after every finite history."
+    },
+    {
+      "decl": "SparseCooperationStaircase.value₂",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — discounted payoff to player two",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The second action is evaluated against the first with the same discount and time origin."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Stage.pay",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — payoff table",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Own action comes first. CC, CD, DC and DD pay R, S, T and P respectively."
+    },
+    {
+      "decl": "SparseCooperationStaircase.value₁",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — discounted payoff to player one",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first action is evaluated against the second from continuation time zero with weights d^t."
+    },
+    {
+      "decl": "SparseCooperationStaircase.BehaviorSustainable",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — deterministic path under behavior strategies",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One equilibrium gives conditional probability one after every prescribed prefix. Induction gives probability one for every finite prefix."
+    },
+    {
+      "decl": "SparseCooperationStaircase.prob",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — independent simultaneous randomization",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The conditional probability of each joint action is the product of the two action probabilities."
+    },
+    {
+      "decl": "SparseCooperationStaircase.chance",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — binary action distribution",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At a cooperation probability p the two masses are p and 1−p."
+    },
+    {
+      "decl": "SparseCooperationStaircase.BStrategy",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — behavior strategy",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An arbitrary probability in the closed unit interval is assigned to each history, including deterministic choices."
+    },
+    {
+      "decl": "SparseCooperationStaircase.IsBehaviorSPE",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — behavior strategy equilibrium in every subgame",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each player can replace the entire probability plan after any history. Both comparisons use expected values."
+    },
+    {
+      "decl": "SparseCooperationStaircase.expValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — infinite horizon discounted expectation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Finite sums converge for bounded stage rewards and d in (0,1), as shown by tendsto_expSum."
+    },
+    {
+      "decl": "SparseCooperationStaircase.expSum",
+      "discipline": "econ-finance",
+      "canonical_reference": "Fudenberg and Tirole, Game Theory, chs. 3–5, extensive forms and repeated games with observable actions — finite horizon expectation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The recursion sums over all four successors, discounting only the continuation and appending the realized profile."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Dom",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Frequency coordinates and elementary thresholds — discount interval D_g",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The threshold g/(1+g) is included and 1 is excluded."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Admissible",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Frequency coordinates and elementary thresholds — nontrivial sustainable binary schedule",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The separate occurrence of a one excludes perpetual defection. The sustainability theorem identifies the test with pure equilibrium play."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Passes",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Frequency coordinates and elementary thresholds — tail incentive test",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Exactly the dates with a one are tested and equality at the gain is allowed."
+    },
+    {
+      "decl": "SparseCooperationStaircase.L",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Frequency coordinates and elementary thresholds — lower staircase coordinate",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The limit approaches in the slope variable strictly from below at fixed discount, including at slope one."
+    },
+    {
+      "decl": "SparseCooperationStaircase.U",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Frequency coordinates and elementary thresholds — upper staircase coordinate",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The index begins at one and the real quotient is rounded up. All claimed slopes are positive and at most one."
+    },
+    {
+      "decl": "SparseCooperationStaircase.minimizers₀",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — convergent subset of M",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Existence of a real limit is added to attainment, so that limit equals the lower frequency."
+    },
+    {
+      "decl": "SparseCooperationStaircase.freq",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — indicator of cooperation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real cast gives exactly 0 and 1 at the respective dates."
+    },
+    {
+      "decl": "SparseCooperationStaircase.avg",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — empirical time average",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first N observations start at zero. Only N tending to infinity enters the frequency or cost criteria."
+    },
+    {
+      "decl": "SparseCooperationStaircase.minimizers",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — attaining set M",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership requires admissibility and equality of the lower frequency with the infimum."
+    },
+    {
+      "decl": "SparseCooperationStaircase.f",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — infimum of lower frequencies",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All admissible binary paths enter the image. The domain characterization supplies nonemptiness."
+    },
+    {
+      "decl": "SparseCooperationStaircase.lowFreq",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — lower cooperation frequency",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The liminf of the bounded averages permits paths with no limiting average."
+    },
+    {
+      "decl": "SparseCooperationStaircase.h",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — dimension in natural logarithm units",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real dimension of M is multiplied by log 2. The finite alphabet bound excludes infinite dimension."
+    },
+    {
+      "decl": "SparseCooperationStaircase.pathDim",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — Hausdorff dimension in the first-difference metric",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "PiNat.metricSpace gives distance 2^(−j) at the first mismatch and zero on the diagonal for both alphabets."
+    },
+    {
+      "decl": "SparseCooperationStaircase.P",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — phased periodic word count",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite set contains every length-n word whose repetition belongs to M, including repetitions with a smaller period."
+    },
+    {
+      "decl": "SparseCooperationStaircase.rep",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Setting — periodic continuation of a word",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Residues start at zero and repeat every n. The empty word convention never yields an admissible path."
+    },
+    {
+      "decl": "SparseCooperationStaircase.budget",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — normalized slack B",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The subtraction U−g precedes division by 1−d, with no truncation of negative values."
+    },
+    {
+      "decl": "SparseCooperationStaircase.C",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — finite comparison constant",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The factors are (n+2)² and 2^(2H+q+2), both positive."
+    },
+    {
+      "decl": "SparseCooperationStaircase.A",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — padded string count A_n",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Distinct functions from Fin n to Bool are counted once each."
+    },
+    {
+      "decl": "SparseCooperationStaircase.ASet",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — prefix and incentive constraints",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Prefixes run from 1 to n and the tests on ones include dates 0 and n. No condition is added after n."
+    },
+    {
+      "decl": "SparseCooperationStaircase.padOnes",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — boundary conditions for A_n",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A leading one and infinite ones beyond n enclose the n free coordinates."
+    },
+    {
+      "decl": "SparseCooperationStaircase.cnt",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — forward count F_t(j) in the stretch estimate",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The j summands run from t+1 through t+j. An empty stretch has count zero."
+    },
+    {
+      "decl": "SparseCooperationStaircase.concat",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 1, Dimension and periodic counting — infinite concatenation of equal length words",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Quotient selects the block and remainder selects its bit. Arbitrary infinite block lists are allowed."
+    },
+    {
+      "decl": "SparseCooperationStaircase.floorWord",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 2, An exact reduction of the periodic counts — integer floor increments",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The previous date is computed in the reals before flooring, so the bit at zero uses floor(−a). Periodicity supplies every phase on natural dates."
+    },
+    {
+      "decl": "SparseCooperationStaircase.QSet",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 2, An exact reduction of the periodic counts — eligible words on the grid",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A one must occur in the finite word and the repeated word must pass the test at r,b, including when b is zero."
+    },
+    {
+      "decl": "SparseCooperationStaircase.swapWord",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 2, An exact reduction of the periodic counts — shifted word of length mq",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The grid word repeats with period m. Reading at t+s implements the same forward shift through wraparound."
+    },
+    {
+      "decl": "SparseCooperationStaircase.swapped",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 2, An exact reduction of the periodic counts — modified floor sequence",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A zero of y exchanges both entries at jq and jq+1. The pairs are disjoint for the proper slopes used here."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Q",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 2, An exact reduction of the periodic counts — grid count Q_m",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite count retains all distinct starting words and has no primitive period condition."
+    },
+    {
+      "decl": "SparseCooperationStaircase.exampleStage",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 3, The jumps and variation of the dimension — half-discount example",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordered payoffs (8,7,1,−6) give gain 1/6 and T+S=2P."
+    },
+    {
+      "decl": "SparseCooperationStaircase.powVar",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Theorem 3, The jumps and variation of the dimension — supremum of powered increments",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every finite strictly increasing sample contributes adjacent absolute increments raised to s. The extended nonnegative supremum permits infinity. For s≤0 the ledger extension uses Lean real powers."
+    },
+    {
+      "decl": "SparseCooperationStaircase.Admissible₄",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — nontrivial sustainable profile path",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A single outcome other than DD suffices for nontriviality. Sustainability still uses the entire strategy space."
+    },
+    {
+      "decl": "SparseCooperationStaircase.lowFreq₂",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — individual lower frequency of player two",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Projection to the second action precedes taking its own liminf, independently of the first."
+    },
+    {
+      "decl": "SparseCooperationStaircase.lowFreq₁",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — individual lower frequency of player one",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Projection to the first action precedes taking the liminf of its time averages."
+    },
+    {
+      "decl": "SparseCooperationStaircase.lowCost",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — lower time average of cost",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The datewise costs are averaged before the liminf. This permits different minimizing subsequences for individual players."
+    },
+    {
+      "decl": "SparseCooperationStaircase.cost",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — instantaneous cooperation cost",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of both indicators is cast to a real before halving, so one cooperator costs exactly one half."
+    },
+    {
+      "decl": "SparseCooperationStaircase.costMinimizers₀",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — minimizers with limiting average cost",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Convergence is required only of the average joint cost alongside minimality."
+    },
+    {
+      "decl": "SparseCooperationStaircase.costMinimizers",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — paths of least lower average cost",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The path must be admissible and compare favorably with every admissible profile path."
+    },
+    {
+      "decl": "SparseCooperationStaircase.ccInd",
+      "discipline": "econ-finance",
+      "canonical_reference": "“How many equilibrium schedules minimize cooperation?” — Four outcomes — indicator of joint cooperation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Boolean conjunction is one precisely at CC. Either single-cooperator outcome maps to zero."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SparseCooperationStaircase.A",
+      "kind": "junk_value_api",
+      "justification": "The counted set is a subset of functions from a finite index type to Bool. Set.ncard therefore always counts a finite set."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.Dom",
+      "kind": "division_operator",
+      "justification": "Domain claims use positive g, directly or by Stage.gain positivity. Thus 1+g>0."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.P",
+      "kind": "junk_value_api",
+      "justification": "The counted set is a subset of functions from a finite index type to Bool. Set.ncard therefore always counts a finite set."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.Q",
+      "kind": "junk_value_api",
+      "justification": "The counted set is a subset of functions from a finite index type to Bool. Set.ncard therefore always counts a finite set."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.Stage.gain",
+      "kind": "division_operator",
+      "justification": "The stage record requires R>P, making R−P strictly positive."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.U",
+      "kind": "division_operator",
+      "justification": "All slopes evaluated in the claims are positive. A left limit at positive a uses a neighborhood of positive slopes. The value at slope zero plays no role."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.U",
+      "kind": "junk_value_api",
+      "justification": "For 0<a≤1 the exponent ceil(k/a) is at least k for k≥1. Geometric domination gives convergence for the discounts used. The formula at zero is never required."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.V",
+      "kind": "junk_value_api",
+      "justification": "Each summand has absolute value at most d^(s+1) for 0<d<1. The geometric majorant is summable, as in summable_V."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.alternating_play",
+      "kind": "division_operator",
+      "justification": "T>R>P gives T−P>0 and 2P<T+S makes P−S smaller than this denominator."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.alternating_play",
+      "kind": "modulo_operator",
+      "justification": "Reduction modulo 2 partitions the natural dates into even and odd, with CD at zero."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.avg",
+      "kind": "division_operator",
+      "justification": "Division is real and N is eventually positive along atTop. The value assigned at N=0 cannot affect a limit or liminf."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.budget",
+      "kind": "division_operator",
+      "justification": "The discount is strictly below one, so division by 1−d is ordinary real division."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concat",
+      "kind": "division_operator",
+      "justification": "The positive-length branch uses natural quotient to select the block. The other branch performs no division and the family theorem requires n>0."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concat",
+      "kind": "modulo_operator",
+      "justification": "The positive-length guard makes the remainder a valid position in a block of length n."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concatenation_words",
+      "kind": "division_operator",
+      "justification": "The slope denominator q is positive, 1−d and its square are positive, and C is a product of positive integers. A/C is evaluated over the reals."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concatenation_words",
+      "kind": "nat_truncating_sub",
+      "justification": "The scale condition subtracts the real discount from one. Both reciprocal arguments are positive reals and no natural difference occurs."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.cost",
+      "kind": "division_operator",
+      "justification": "The cooperation count is cast before division by the nonzero real number 2."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.cost_minimizer_dimension",
+      "kind": "division_operator",
+      "justification": "The real denominator log 2 is strictly positive. The resulting nonnegative quotient is embedded exactly by ofReal."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.cost_minimizer_dimension",
+      "kind": "junk_value_api",
+      "justification": "Real.log 2 is strictly positive. Both alphabets are finite and nonempty, so pathDim_ne_top rules out any infinite input to the dimension conversion."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_rate",
+      "kind": "division_operator",
+      "justification": "The slope has q>0 and r=d^q lies below one. The real divisor mq is positive for all m≥1, which suffices for atTop."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_rate",
+      "kind": "junk_value_api",
+      "justification": "For m≥1 choose H by exists_H' and apply A_pos and log_bounds to obtain 0<A≤C P at n=mq. Thus P is positive throughout the relevant tail. The term at m=0 cannot affect the limit."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "The denominator 1−d^q is a positive real. The exponent q is natural, but the subtraction is real."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_sandwich",
+      "kind": "division_operator",
+      "justification": "The slope denominator q is positive, 1−d and its square are positive, and C is a product of positive integers. A/C is evaluated over the reals."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_sandwich",
+      "kind": "nat_truncating_sub",
+      "justification": "The scale condition subtracts the real discount from one. Both reciprocal arguments are positive reals and no natural difference occurs."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.deficit_bound",
+      "kind": "division_operator",
+      "justification": "The discount is strictly below one, so the error term divides by the positive real square (1−d)²."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.deficit_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Both prefix counts are converted to reals before subtraction, so negative intermediate deficits survive. The discount difference is real too."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.dimension_limiting_frequency",
+      "kind": "division_operator",
+      "justification": "The real denominator log 2 is strictly positive. The resulting nonnegative quotient is embedded exactly by ofReal."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.dimension_limiting_frequency",
+      "kind": "junk_value_api",
+      "justification": "Real.log 2 is strictly positive. Both alphabets are finite and nonempty, so pathDim_ne_top rules out any infinite input to the dimension conversion."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.discontinuity_set",
+      "kind": "division_operator",
+      "justification": "The fraction is formed in the reals. The numerator is positive and at most q, so q is nonzero in every relevant case."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_dimension",
+      "kind": "division_operator",
+      "justification": "The proper slope has 0<p<q, so the slope and logarithmic height both use the positive real divisor q."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_dimension",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is evaluated at 2, a positive number greater than one, so the jump height has positive numerator."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_dimension",
+      "kind": "nat_truncating_sub",
+      "justification": "The count subtracts one in the naturals only for positive m. Then 2^m≥2, so no truncation occurs."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_jumps",
+      "kind": "division_operator",
+      "justification": "The fraction is formed in the reals. The numerator is positive and at most q, so q is nonzero in every relevant case."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.every_nth_threshold",
+      "kind": "division_operator",
+      "justification": "The residue bound s<n implies n>0. Positivity of g gives 1+g>0 and a positive power base. The exponent 1/n is real."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.every_nth_threshold",
+      "kind": "modulo_operator",
+      "justification": "The offset s<n forces n>0, and taking the residue picks exactly the prescribed dates."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.example_half",
+      "kind": "division_operator",
+      "justification": "Both the real halves and the extended nonnegative dimension use the finite nonzero divisor 2."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.example_half",
+      "kind": "nat_truncating_sub",
+      "justification": "The count subtracts one in the naturals only for positive m. Then 2^m≥2, so no truncation occurs."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.expValue",
+      "kind": "junk_value_api",
+      "justification": "The geometric bound on successive finite expectations proves convergence at every history via tendsto_expSum. limUnder therefore selects the actual limit."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.f",
+      "kind": "junk_value_api",
+      "justification": "For g>0 and d in the domain, domain_characterization supplies a member of the admissible set. Its entire lower-frequency image lies in [0,1], so the infimum is genuine."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.floorWord",
+      "kind": "nat_truncating_sub",
+      "justification": "The predecessor is formed after casting i to a real. At zero its value is −1, and the two integer floors are subtracted in the integers."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.h",
+      "kind": "junk_value_api",
+      "justification": "The binary alphabet is finite and nonempty. pathDim_ne_top precludes loss of infinite dimension in toReal, and log 2 is positive."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.interchanged_letters",
+      "kind": "division_operator",
+      "justification": "The fraction is formed in the reals. The numerator is positive and at most q, so q is nonzero in every relevant case."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.interruption_threshold",
+      "kind": "division_operator",
+      "justification": "The discount is strictly below one, so division by 1−d is ordinary real division."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+      "kind": "division_operator",
+      "justification": "The proper slope has 0<p<q, so the slope and logarithmic height both use the positive real divisor q."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is evaluated at 2, a positive number greater than one, so the jump height has positive numerator."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+      "kind": "nat_truncating_sub",
+      "justification": "The count subtracts one in the naturals only for positive m. Then 2^m≥2, so no truncation occurs."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.onset_asymptotics",
+      "kind": "division_operator",
+      "justification": "Here q>0, 0<r<1 and 1−d>0. For g approaching from below ε>0, log(1/r)>0 and M grows to infinity. Thus qM is eventually positive."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.onset_asymptotics",
+      "kind": "junk_value_api",
+      "justification": "With r in (0,1), log(1/r)>0. On the prescribed side ε approaches zero through positive values. onset_rate establishes M>exp(1) eventually, so the nested logarithms are valid."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.onset_asymptotics",
+      "kind": "nat_truncating_sub",
+      "justification": "The approach point, the budget difference ε and the discount difference are real subtractions. In particular ε stays positive on the specified side."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.periodic_family",
+      "kind": "division_operator",
+      "justification": "The slope has q>0. Each k≥2 gives 1−r^k>0, and k divides m in the counting assertion, making the natural quotient exact."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.periodic_family",
+      "kind": "nat_truncating_sub",
+      "justification": "The spacing denominator uses real subtraction with r^k<1. Neither the exponent nor the multiple is decremented."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.periodic_rigidity",
+      "kind": "division_operator",
+      "justification": "The fraction is formed in the reals. The numerator is positive and at most q, so q is nonzero in every relevant case."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.plateau_regularity",
+      "kind": "division_operator",
+      "justification": "The fraction is formed in the reals. The numerator is positive and at most q, so q is nonzero in every relevant case."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.powVar",
+      "kind": "junk_value_api",
+      "justification": "The supremum is in the complete extended nonnegative reals and can be infinite. The interval contains distinct points and accepts finite samples. For s≤0 zero increments use Real.rpow conventions."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.powVar",
+      "kind": "nat_truncating_sub",
+      "justification": "Consecutive sample values are real. Absolute value is applied after signed subtraction, so decreases contribute as well as increases."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.rational_plateau",
+      "kind": "division_operator",
+      "justification": "The fraction is formed in the reals. The numerator is positive and at most q, so q is nonzero in every relevant case."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_bijection",
+      "kind": "division_operator",
+      "justification": "Since q>p>0 and 0<d<1, the slope denominator is positive and 1−d^q>0 in the grid threshold."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_bijection",
+      "kind": "nat_truncating_sub",
+      "justification": "The only natural decrement is q−1, with q≥2. Subtraction in the grid threshold is real."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_count",
+      "kind": "division_operator",
+      "justification": "Since q>p>0 and 0<d<1, the slope denominator is positive and 1−d^q>0 in the grid threshold."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_count",
+      "kind": "nat_truncating_sub",
+      "justification": "The only natural decrement is q−1, with q≥2. Subtraction in the grid threshold is real."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.rep",
+      "kind": "modulo_operator",
+      "justification": "The positive-length branch bounds the index by Nat.mod_lt. At zero length repetition is constantly false."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.staircase_formulas",
+      "kind": "division_operator",
+      "justification": "The inequalities 0<p≤q make the real divisors p and q positive. Since 0<d<1, also 1−d^q>0."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.staircase_formulas",
+      "kind": "nat_truncating_sub",
+      "justification": "The jump is subtracted in the reals and both 1−d and 1−d^q are positive reals."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.swapped",
+      "kind": "division_operator",
+      "justification": "At every grid use q≥2. Natural quotient deliberately recovers the grid index at a source or its guarded predecessor."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.swapped",
+      "kind": "modulo_operator",
+      "justification": "A proper positive fraction implies q≥2. Remainder zero detects grid sites, with the backward case guarded by i≥1."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.swapped",
+      "kind": "nat_truncating_sub",
+      "justification": "The backward exchange explicitly requires i≥1. At i=0 the predecessor cannot select a backward swap, regardless of the totalized natural subtraction."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.uniform_discrepancy",
+      "kind": "division_operator",
+      "justification": "Membership in the half-open discount domain implies d<1. The reciprocals in the scale hypothesis have positive real arguments."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.uniform_discrepancy",
+      "kind": "nat_truncating_sub",
+      "justification": "The scale condition subtracts the real discount from one. Both reciprocal arguments are positive reals and no natural difference occurs."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.unit_gain_thresholds",
+      "kind": "division_operator",
+      "justification": "Both thresholds divide real numerators by the positive constant 2."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.unit_gain_thresholds",
+      "kind": "junk_value_api",
+      "justification": "The radicand is 5, strictly positive, so Real.sqrt is the ordinary nonnegative root."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.value₁",
+      "kind": "junk_value_api",
+      "justification": "The four stage rewards have a finite absolute bound, also after deviations. Multiplying by d^t gives an absolutely summable sequence by summable_disc."
+    },
+    {
+      "declaration": "SparseCooperationStaircase.value₂",
+      "kind": "junk_value_api",
+      "justification": "The four stage rewards have a finite absolute bound, also after deviations. Multiplying by d^t gives an absolutely summable sequence by summable_disc."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

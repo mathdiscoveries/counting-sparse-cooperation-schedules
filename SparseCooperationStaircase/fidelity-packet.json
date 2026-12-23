@@ -1,0 +1,1245 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.A",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (a d g : ℝ) (n : ℕ) => (SparseCooperationStaircase.ASet a d g n).ncard"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.ASet",
+      "type": "ℝ → ℝ → ℝ → (n : ℕ) → Set (Fin n → Bool)",
+      "value": "fun (a d g : ℝ) (n : ℕ) =>\n  {x : Fin n → Bool |\n    (∀ (j : ℕ), 1 ≤ j → j ≤ n → SparseCooperationStaircase.cnt (SparseCooperationStaircase.padOnes x) 0 j ≤ ⌊↑j * a⌋₊) ∧\n      ∀ t ≤ n,\n        SparseCooperationStaircase.padOnes x t = true →\n          g ≤ SparseCooperationStaircase.V d (SparseCooperationStaircase.padOnes x) t}",
+      "value_typed": "fun (a d g : ℝ) (n : ℕ) =>\n  {x : Fin n → Bool |\n    (∀ (j : ℕ),\n        1 ≤ j → j ≤ n → SparseCooperationStaircase.cnt (SparseCooperationStaircase.padOnes x) 0 j ≤ ⌊(↑j : ℝ) * a⌋₊) ∧\n      ∀ t ≤ n,\n        SparseCooperationStaircase.padOnes x t = true →\n          g ≤ SparseCooperationStaircase.V d (SparseCooperationStaircase.padOnes x) t}"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Admissible",
+      "type": "ℝ → ℝ → (ℕ → Bool) → Prop",
+      "value": "fun (d g : ℝ) (x : ℕ → Bool) => SparseCooperationStaircase.Passes d g x ∧ ∃ (t : ℕ), x t = true"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Admissible₄",
+      "type": "SparseCooperationStaircase.Stage → ℝ → (ℕ → SparseCooperationStaircase.Profile) → Prop",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) (ω : ℕ → SparseCooperationStaircase.Profile) =>\n  SparseCooperationStaircase.Sustainable G d ω ∧ ∃ (t : ℕ), ω t ≠ (false, false)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.BStrategy",
+      "type": "Type",
+      "value": "List SparseCooperationStaircase.Profile → ↑(Set.Icc 0 1)",
+      "value_typed": "List SparseCooperationStaircase.Profile → (↑(Set.Icc 0 1) : Type)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.BehaviorSustainable",
+      "type": "SparseCooperationStaircase.Stage → ℝ → (ℕ → SparseCooperationStaircase.Profile) → Prop",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) (ω : ℕ → SparseCooperationStaircase.Profile) =>\n  ∃ (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy),\n    SparseCooperationStaircase.IsBehaviorSPE G d σ ∧\n      ∀ (n : ℕ), SparseCooperationStaircase.prob σ (List.map ω (List.range n)) (ω n) = 1"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.C",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (q H n : ℕ) => (n + 2) ^ 2 * 2 ^ (2 * H + q + 2)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Dom",
+      "type": "ℝ → Set ℝ",
+      "value": "fun (g : ℝ) => Set.Ico (g / (1 + g)) 1"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.IsBehaviorSPE",
+      "type": "SparseCooperationStaircase.Stage →\n  ℝ → SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy → Prop",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ)\n    (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy) =>\n  ∀ (h : List SparseCooperationStaircase.Profile),\n    (∀ (τ : SparseCooperationStaircase.BStrategy),\n        SparseCooperationStaircase.expValue d (fun (a : SparseCooperationStaircase.Profile) => G.pay a.1 a.2) (τ, σ.2)\n            h ≤\n          SparseCooperationStaircase.expValue d (fun (a : SparseCooperationStaircase.Profile) => G.pay a.1 a.2) σ h) ∧\n      ∀ (τ : SparseCooperationStaircase.BStrategy),\n        SparseCooperationStaircase.expValue d (fun (a : SparseCooperationStaircase.Profile) => G.pay a.2 a.1) (σ.1, τ)\n            h ≤\n          SparseCooperationStaircase.expValue d (fun (a : SparseCooperationStaircase.Profile) => G.pay a.2 a.1) σ h"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.IsSPE",
+      "type": "SparseCooperationStaircase.Stage → ℝ → SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy → Prop",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ)\n    (σ : SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy) =>\n  ∀ (h : List SparseCooperationStaircase.Profile),\n    (∀ (τ : SparseCooperationStaircase.Strategy),\n        SparseCooperationStaircase.value₁ G d (SparseCooperationStaircase.play (τ, σ.2) h) ≤\n          SparseCooperationStaircase.value₁ G d (SparseCooperationStaircase.play σ h)) ∧\n      ∀ (τ : SparseCooperationStaircase.Strategy),\n        SparseCooperationStaircase.value₂ G d (SparseCooperationStaircase.play (σ.1, τ) h) ≤\n          SparseCooperationStaircase.value₂ G d (SparseCooperationStaircase.play σ h)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.L",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (a d : ℝ) => Function.leftLim (fun (u : ℝ) => SparseCooperationStaircase.U u d) a"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.P",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (d g : ℝ) (n : ℕ) =>\n  {w : Fin n → Bool | SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g}.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Passes",
+      "type": "ℝ → ℝ → (ℕ → Bool) → Prop",
+      "value": "fun (d g : ℝ) (x : ℕ → Bool) => ∀ (t : ℕ), x t = true → g ≤ SparseCooperationStaircase.V d x t"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Profile",
+      "type": "Type",
+      "value": "Bool × Bool"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Q",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (r b : ℝ) (m : ℕ) => (SparseCooperationStaircase.QSet r b m).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.QSet",
+      "type": "ℝ → ℝ → (m : ℕ) → Set (Fin m → Bool)",
+      "value": "fun (r b : ℝ) (m : ℕ) =>\n  {y : Fin m → Bool |\n    (∃ (j : Fin m), y j = true) ∧ SparseCooperationStaircase.Passes r b (SparseCooperationStaircase.rep y)}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "T",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "R",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "P",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "S",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "hTR",
+              "type": "R < T"
+            },
+            {
+              "binder": "explicit",
+              "name": "hRP",
+              "type": "P < R"
+            },
+            {
+              "binder": "explicit",
+              "name": "hPS",
+              "type": "S < P"
+            }
+          ],
+          "name": "SparseCooperationStaircase.Stage.mk",
+          "type": "(T R P S : ℝ) → R < T → P < R → S < P → SparseCooperationStaircase.Stage"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "T",
+          "projection": "SparseCooperationStaircase.Stage.T",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "R",
+          "projection": "SparseCooperationStaircase.Stage.R",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "P",
+          "projection": "SparseCooperationStaircase.Stage.P",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "S",
+          "projection": "SparseCooperationStaircase.Stage.S",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "hTR",
+          "projection": "SparseCooperationStaircase.Stage.hTR",
+          "type": "R < T"
+        },
+        {
+          "binder": "explicit",
+          "name": "hRP",
+          "projection": "SparseCooperationStaircase.Stage.hRP",
+          "type": "P < R"
+        },
+        {
+          "binder": "explicit",
+          "name": "hPS",
+          "projection": "SparseCooperationStaircase.Stage.hPS",
+          "type": "S < P"
+        }
+      ],
+      "kind": "structure",
+      "name": "SparseCooperationStaircase.Stage",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Stage.gain",
+      "type": "SparseCooperationStaircase.Stage → ℝ",
+      "value": "fun (G : SparseCooperationStaircase.Stage) => (G.T - G.R) / (G.R - G.P)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Stage.pay",
+      "type": "SparseCooperationStaircase.Stage → Bool → Bool → ℝ",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (own other : Bool) =>\n  match own, other with\n  | true, true => G.R\n  | true, false => G.S\n  | false, true => G.T\n  | false, false => G.P"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Strategy",
+      "type": "Type",
+      "value": "List SparseCooperationStaircase.Profile → Bool"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.Sustainable",
+      "type": "SparseCooperationStaircase.Stage → ℝ → (ℕ → SparseCooperationStaircase.Profile) → Prop",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) (ω : ℕ → SparseCooperationStaircase.Profile) =>\n  ∃ (σ : SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy),\n    SparseCooperationStaircase.IsSPE G d σ ∧ SparseCooperationStaircase.play σ [] = ω"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.U",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (a d : ℝ) => ∑' (k : ℕ), d ^ ⌈↑(k + 1) / a⌉₊",
+      "value_typed": "fun (a d : ℝ) => ∑' (k : ℕ), d ^ ⌈(↑(k + 1) : ℝ) / a⌉₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.V",
+      "type": "ℝ → (ℕ → Bool) → ℕ → ℝ",
+      "value": "fun (d : ℝ) (x : ℕ → Bool) (t : ℕ) => ∑' (s : ℕ), d ^ (s + 1) * ↑(x (t + (s + 1))).toNat",
+      "value_typed": "fun (d : ℝ) (x : ℕ → Bool) (t : ℕ) => ∑' (s : ℕ), d ^ (s + 1) * (↑(x (t + (s + 1))).toNat : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.avg",
+      "type": "(ℕ → ℝ) → ℕ → ℝ",
+      "value": "fun (c : ℕ → ℝ) (N : ℕ) => (∑ t ∈ Finset.range N, c t) / ↑N",
+      "value_typed": "fun (c : ℕ → ℝ) (N : ℕ) => (∑ t ∈ Finset.range N, c t) / (↑N : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.budget",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a d g : ℝ) => (SparseCooperationStaircase.U a d - g) / (1 - d)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.ccInd",
+      "type": "(ℕ → SparseCooperationStaircase.Profile) → ℕ → Bool",
+      "value": "fun (ω : ℕ → SparseCooperationStaircase.Profile) (t : ℕ) => (ω t).1 && (ω t).2"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.chance",
+      "type": "ℝ → Bool → ℝ",
+      "value": "fun (p : ℝ) (x : Bool) =>\n  match x with\n  | true => p\n  | false => 1 - p"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.cnt",
+      "type": "(ℕ → Bool) → ℕ → ℕ → ℕ",
+      "value": "fun (x : ℕ → Bool) (t j : ℕ) => ∑ i ∈ Finset.range j, (x (t + (i + 1))).toNat"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.concat",
+      "type": "{n : ℕ} → (ℕ → Fin n → Bool) → ℕ → Bool",
+      "value": "fun {n : ℕ} (W : ℕ → Fin n → Bool) (t : ℕ) => if hn : 0 < n then W (t / n) ⟨t % n, ⋯⟩ else false"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.cost",
+      "type": "(ℕ → SparseCooperationStaircase.Profile) → ℕ → ℝ",
+      "value": "fun (ω : ℕ → SparseCooperationStaircase.Profile) (t : ℕ) => ↑((ω t).1.toNat + (ω t).2.toNat) / 2",
+      "value_typed": "fun (ω : ℕ → SparseCooperationStaircase.Profile) (t : ℕ) => (↑((ω t).1.toNat + (ω t).2.toNat) : ℝ) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.costMinimizers",
+      "type": "SparseCooperationStaircase.Stage → ℝ → Set (ℕ → SparseCooperationStaircase.Profile)",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) =>\n  {ω : ℕ → SparseCooperationStaircase.Profile |\n    SparseCooperationStaircase.Admissible₄ G d ω ∧\n      ∀ (ω' : ℕ → SparseCooperationStaircase.Profile),\n        SparseCooperationStaircase.Admissible₄ G d ω' →\n          SparseCooperationStaircase.lowCost ω ≤ SparseCooperationStaircase.lowCost ω'}"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.costMinimizers₀",
+      "type": "SparseCooperationStaircase.Stage → ℝ → Set (ℕ → SparseCooperationStaircase.Profile)",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) =>\n  {ω : ℕ → SparseCooperationStaircase.Profile |\n    ω ∈ SparseCooperationStaircase.costMinimizers G d ∧\n      ∃ (l : ℝ),\n        Filter.Tendsto (SparseCooperationStaircase.avg (SparseCooperationStaircase.cost ω)) Filter.atTop (nhds l)}"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.enc",
+      "type": "(ℕ → Bool) → ℕ → SparseCooperationStaircase.Profile",
+      "value": "fun (x : ℕ → Bool) (t : ℕ) => (x t, x t)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SparseCooperationStaircase.exampleStage.eq_1",
+          "statement": "SparseCooperationStaircase.exampleStage = { T := 8, R := 7, P := 1, S := -6, hTR := SparseCooperationStaircase.exampleStage._proof_4, hRP := SparseCooperationStaircase.exampleStage._proof_5, hPS := SparseCooperationStaircase.exampleStage._proof_6 }"
+        }
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.exampleStage",
+      "type": "SparseCooperationStaircase.Stage",
+      "value": "{ T := 8, R := 7, P := 1, S := -6, hTR := SparseCooperationStaircase.exampleStage._proof_4,\n  hRP := SparseCooperationStaircase.exampleStage._proof_5, hPS := SparseCooperationStaircase.exampleStage._proof_6 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SparseCooperationStaircase.expSum.eq_1",
+          "statement": "∀ (d : ℝ) (u : SparseCooperationStaircase.Profile → ℝ) (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy) (x : List SparseCooperationStaircase.Profile), SparseCooperationStaircase.expSum d u σ 0 x = 0"
+        },
+        {
+          "name": "SparseCooperationStaircase.expSum.eq_2",
+          "statement": "∀ (d : ℝ) (u : SparseCooperationStaircase.Profile → ℝ) (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy) (x : List SparseCooperationStaircase.Profile) (n : ℕ), SparseCooperationStaircase.expSum d u σ n.succ x = ∑ a : SparseCooperationStaircase.Profile, SparseCooperationStaircase.prob σ x a * (u a + d * SparseCooperationStaircase.expSum d u σ n (x ++ [a]))"
+        }
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.expSum",
+      "type": "ℝ →\n  (SparseCooperationStaircase.Profile → ℝ) →\n    SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy →\n      ℕ → List SparseCooperationStaircase.Profile → ℝ",
+      "value": "fun (d : ℝ) (u : SparseCooperationStaircase.Profile → ℝ)\n    (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy) (x : ℕ)\n    (x_1 : List SparseCooperationStaircase.Profile) =>\n  Nat.brecOn (motive := fun (x : ℕ) => List SparseCooperationStaircase.Profile → ℝ) x\n    (SparseCooperationStaircase.expSum._f d u σ) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.expValue",
+      "type": "ℝ →\n  (SparseCooperationStaircase.Profile → ℝ) →\n    SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy →\n      List SparseCooperationStaircase.Profile → ℝ",
+      "value": "fun (d : ℝ) (u : SparseCooperationStaircase.Profile → ℝ)\n    (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy)\n    (h : List SparseCooperationStaircase.Profile) =>\n  Filter.atTop.limUnder fun (n : ℕ) => SparseCooperationStaircase.expSum d u σ n h"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.f",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (d g : ℝ) =>\n  sInf (SparseCooperationStaircase.lowFreq '' {x : ℕ → Bool | SparseCooperationStaircase.Admissible d g x})"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.floorWord",
+      "type": "ℝ → ℕ → Bool",
+      "value": "fun (a : ℝ) (i : ℕ) => decide (⌊↑i * a⌋ - ⌊(↑i - 1) * a⌋ = 1)",
+      "value_typed": "fun (a : ℝ) (i : ℕ) => decide (⌊(↑i : ℝ) * a⌋ - ⌊((↑i : ℝ) - 1) * a⌋ = 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.freq",
+      "type": "(ℕ → Bool) → ℕ → ℝ",
+      "value": "fun (x : ℕ → Bool) (t : ℕ) => ↑(x t).toNat",
+      "value_typed": "fun (x : ℕ → Bool) (t : ℕ) => (↑(x t).toNat : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SparseCooperationStaircase.h.eq_1",
+          "statement": "∀ (d g : ℝ), SparseCooperationStaircase.h d g = Real.log 2 * (SparseCooperationStaircase.pathDim (SparseCooperationStaircase.minimizers d g)).toReal"
+        }
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.h",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (d g : ℝ) => Real.log 2 * (SparseCooperationStaircase.pathDim (SparseCooperationStaircase.minimizers d g)).toReal"
+    },
+    {
+      "equations": [
+        {
+          "name": "SparseCooperationStaircase.hist.eq_1",
+          "statement": "∀ (σ : SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy) (h : List SparseCooperationStaircase.Profile), SparseCooperationStaircase.hist σ h 0 = h"
+        },
+        {
+          "name": "SparseCooperationStaircase.hist.eq_2",
+          "statement": "∀ (σ : SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy) (h : List SparseCooperationStaircase.Profile) (n : ℕ), SparseCooperationStaircase.hist σ h n.succ = SparseCooperationStaircase.hist σ h n ++ [(σ.1 (SparseCooperationStaircase.hist σ h n), σ.2 (SparseCooperationStaircase.hist σ h n))]"
+        }
+      ],
+      "kind": "def",
+      "name": "SparseCooperationStaircase.hist",
+      "type": "SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy →\n  List SparseCooperationStaircase.Profile → ℕ → List SparseCooperationStaircase.Profile",
+      "value": "fun (σ : SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy)\n    (h : List SparseCooperationStaircase.Profile) (x : ℕ) =>\n  Nat.brecOn x (SparseCooperationStaircase.hist._f σ h)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.lowCost",
+      "type": "(ℕ → SparseCooperationStaircase.Profile) → ℝ",
+      "value": "fun (ω : ℕ → SparseCooperationStaircase.Profile) =>\n  Filter.liminf (SparseCooperationStaircase.avg (SparseCooperationStaircase.cost ω)) Filter.atTop"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.lowFreq",
+      "type": "(ℕ → Bool) → ℝ",
+      "value": "fun (x : ℕ → Bool) => Filter.liminf (SparseCooperationStaircase.avg (SparseCooperationStaircase.freq x)) Filter.atTop"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.lowFreq₁",
+      "type": "(ℕ → SparseCooperationStaircase.Profile) → ℝ",
+      "value": "fun (ω : ℕ → SparseCooperationStaircase.Profile) => SparseCooperationStaircase.lowFreq fun (t : ℕ) => (ω t).1"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.lowFreq₂",
+      "type": "(ℕ → SparseCooperationStaircase.Profile) → ℝ",
+      "value": "fun (ω : ℕ → SparseCooperationStaircase.Profile) => SparseCooperationStaircase.lowFreq fun (t : ℕ) => (ω t).2"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.minimizers",
+      "type": "ℝ → ℝ → Set (ℕ → Bool)",
+      "value": "fun (d g : ℝ) =>\n  {x : ℕ → Bool |\n    SparseCooperationStaircase.Admissible d g x ∧\n      SparseCooperationStaircase.lowFreq x = SparseCooperationStaircase.f d g}"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.minimizers₀",
+      "type": "ℝ → ℝ → Set (ℕ → Bool)",
+      "value": "fun (d g : ℝ) =>\n  {x : ℕ → Bool |\n    x ∈ SparseCooperationStaircase.minimizers d g ∧\n      ∃ (l : ℝ),\n        Filter.Tendsto (SparseCooperationStaircase.avg (SparseCooperationStaircase.freq x)) Filter.atTop (nhds l)}"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.padOnes",
+      "type": "{n : ℕ} → (Fin n → Bool) → ℕ → Bool",
+      "value": "fun {n : ℕ} (x : Fin n → Bool) (x_1 : ℕ) =>\n  match x_1 with\n  | 0 => true\n  | t.succ => if ht : t < n then x ⟨t, ht⟩ else true"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.pathDim",
+      "type": "{α : Type} → [inst : TopologicalSpace α] → [DiscreteTopology α] → Set (ℕ → α) → ENNReal",
+      "value": "fun {α : Type} [TopologicalSpace α] [DiscreteTopology α] (A : Set (ℕ → α)) => dimH A"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.play",
+      "type": "SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy →\n  List SparseCooperationStaircase.Profile → ℕ → SparseCooperationStaircase.Profile",
+      "value": "fun (σ : SparseCooperationStaircase.Strategy × SparseCooperationStaircase.Strategy)\n    (h : List SparseCooperationStaircase.Profile) (n : ℕ) =>\n  (σ.1 (SparseCooperationStaircase.hist σ h n), σ.2 (SparseCooperationStaircase.hist σ h n))"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.powVar",
+      "type": "ℝ → (ℝ → ℝ) → Set ℝ → ENNReal",
+      "value": "fun (s : ℝ) (φ : ℝ → ℝ) (I : Set ℝ) =>\n  ⨆ (k : ℕ),\n    ⨆ (u : Fin (k + 1) → ℝ),\n      ⨆ (_ : StrictMono u),\n        ⨆ (_ : ∀ (i : Fin (k + 1)), u i ∈ I), ∑ i : Fin k, ENNReal.ofReal (|φ (u i.succ) - φ (u i.castSucc)| ^ s)"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.prob",
+      "type": "SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy →\n  List SparseCooperationStaircase.Profile → SparseCooperationStaircase.Profile → ℝ",
+      "value": "fun (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy)\n    (h : List SparseCooperationStaircase.Profile) (a : SparseCooperationStaircase.Profile) =>\n  SparseCooperationStaircase.chance (↑(σ.1 h)) a.1 * SparseCooperationStaircase.chance (↑(σ.2 h)) a.2",
+      "value_typed": "fun (σ : SparseCooperationStaircase.BStrategy × SparseCooperationStaircase.BStrategy)\n    (h : List SparseCooperationStaircase.Profile) (a : SparseCooperationStaircase.Profile) =>\n  SparseCooperationStaircase.chance (↑(σ.1 h) : ℝ) a.1 * SparseCooperationStaircase.chance (↑(σ.2 h) : ℝ) a.2"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.rep",
+      "type": "{n : ℕ} → (Fin n → Bool) → ℕ → Bool",
+      "value": "fun {n : ℕ} (w : Fin n → Bool) (t : ℕ) => if hn : 0 < n then w ⟨t % n, ⋯⟩ else false"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.swapWord",
+      "type": "ℝ → (q m : ℕ) → (Fin m → Bool) → Fin q → Fin (m * q) → Bool",
+      "value": "fun (a : ℝ) (q m : ℕ) (y : Fin m → Bool) (s : Fin q) (t : Fin (m * q)) =>\n  SparseCooperationStaircase.swapped a q (SparseCooperationStaircase.rep y) (↑t + ↑s)",
+      "value_typed": "fun (a : ℝ) (q m : ℕ) (y : Fin m → Bool) (s : Fin q) (t : Fin (m * q)) =>\n  SparseCooperationStaircase.swapped a q (SparseCooperationStaircase.rep y) ((↑t : ℕ) + (↑s : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.swapped",
+      "type": "ℝ → ℕ → (ℕ → Bool) → ℕ → Bool",
+      "value": "fun (a : ℝ) (q : ℕ) (y : ℕ → Bool) (i : ℕ) =>\n  if i % q = 0 ∧ y (i / q) = false then SparseCooperationStaircase.floorWord a (i + 1)\n  else\n    if 1 ≤ i ∧ (i - 1) % q = 0 ∧ y ((i - 1) / q) = false then SparseCooperationStaircase.floorWord a (i - 1)\n    else SparseCooperationStaircase.floorWord a i"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.value₁",
+      "type": "SparseCooperationStaircase.Stage → ℝ → (ℕ → SparseCooperationStaircase.Profile) → ℝ",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) (ω : ℕ → SparseCooperationStaircase.Profile) =>\n  ∑' (t : ℕ), d ^ t * G.pay (ω t).1 (ω t).2"
+    },
+    {
+      "kind": "def",
+      "name": "SparseCooperationStaircase.value₂",
+      "type": "SparseCooperationStaircase.Stage → ℝ → (ℕ → SparseCooperationStaircase.Profile) → ℝ",
+      "value": "fun (G : SparseCooperationStaircase.Stage) (d : ℝ) (ω : ℕ → SparseCooperationStaircase.Profile) =>\n  ∑' (t : ℕ), d ^ t * G.pay (ω t).2 (ω t).1"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SparseCooperationStaircase.A",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.Dom",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.P",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.Q",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.Stage.gain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.U",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.U",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.V",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.alternating_play",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.alternating_play",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.avg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.budget",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concat",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concat",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.concatenation_words",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.cost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.cost_minimizer_dimension",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.cost_minimizer_dimension",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_rate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.counting_sandwich",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.deficit_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.dimension_limiting_frequency",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.dimension_limiting_frequency",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.discontinuity_set",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_dimension",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_dimension",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_dimension",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.endpoint_jumps",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.every_nth_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.every_nth_threshold",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.example_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.example_half",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.f",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.h",
+      "details": [
+        "ENNReal.toReal",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.interchanged_letters",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.interruption_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.large_denominator_jumps",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.onset_asymptotics",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.onset_asymptotics",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.periodic_family",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.periodic_rigidity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.plateau_regularity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.powVar",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.rational_plateau",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_bijection",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_bijection",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_count",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.reduction_count",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.rep",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.staircase_formulas",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.swapped",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.swapped",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.swapped",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.uniform_discrepancy",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.unit_gain_thresholds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.unit_gain_thresholds",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.value₁",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SparseCooperationStaircase.value₂",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SparseCooperationStaircase.alternating_play",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage), 2 * G.P < G.T + G.S → 0 < (G.P - G.S) / (G.T - G.P) ∧ (G.P - G.S) / (G.T - G.P) < 1 ∧ ∀ (d : ℝ), (G.P - G.S) / (G.T - G.P) ≤ d → d < 1 → SparseCooperationStaircase.Admissible₄ G d fun (t : ℕ) => (decide (t % 2 = 0), decide (t % 2 = 1))",
+      "statement_sha256": "b1343b79d6855d8d0430230803c06eff209725225024c9c599773b9688739266"
+    },
+    {
+      "name": "SparseCooperationStaircase.behavior_equivalence",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), 0 < d → d < 1 → ∀ (ω : ℕ → SparseCooperationStaircase.Profile), SparseCooperationStaircase.BehaviorSustainable G d ω ↔ SparseCooperationStaircase.Sustainable G d ω",
+      "statement_sha256": "47c375eeae8287a8d953d9abdb707247b019dabb30e2ed39967a77c6a6b3f744"
+    },
+    {
+      "name": "SparseCooperationStaircase.cc_indicator_criterion",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage), (∀ (d : ℝ), 0 < d → d < 1 → ∀ (ω : ℕ → SparseCooperationStaircase.Profile), SparseCooperationStaircase.Admissible₄ G d ω → SparseCooperationStaircase.Sustainable G d (SparseCooperationStaircase.enc (SparseCooperationStaircase.ccInd ω)) ∧ ∃ (t : ℕ), SparseCooperationStaircase.ccInd ω t = true) ↔ G.T + G.S ≤ 2 * G.P",
+      "statement_sha256": "e68bcf881d7a659cfa389732bf3bf48e946cd85663ec06cc562da37faba2ebfa"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.concatenation_words",
+      "statement": "∀ (d g : ℝ) (p q H n : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1 → q ∣ n → 0 < n → ∃ (J : Finset (Fin n → Bool)), ↑(SparseCooperationStaircase.A (↑p / ↑q) d g n) / ↑(SparseCooperationStaircase.C q H n) ≤ ↑J.card ∧ (∀ w ∈ J, ↑(∑ i : Fin n, (w i).toNat) = ↑n * (↑p / ↑q)) ∧ (∀ (W : ℕ → Fin n → Bool), (∀ (k : ℕ), W k ∈ J) → SparseCooperationStaircase.concat W ∈ SparseCooperationStaircase.minimizers₀ d g) ∧ (g < SparseCooperationStaircase.U (↑p / ↑q) d → ∃ μ > 0, ∀ (W : ℕ → Fin n → Bool), (∀ (k : ℕ), W k ∈ J) → ∀ (t : ℕ), SparseCooperationStaircase.concat W t = true → g + μ ≤ SparseCooperationStaircase.V d (SparseCooperationStaircase.concat W) t)",
+      "statement_sha256": "9fc5b427d49d5a68910699e2ddcccbde99ab41bf7bdcfc6e6e2004bb29519f5f",
+      "statement_typed": "∀ (d g : ℝ) (p q H n : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1 → q ∣ n → 0 < n → ∃ (J : Finset (Fin n → Bool)), (↑(SparseCooperationStaircase.A ((↑p : ℝ) / (↑q : ℝ)) d g n) : ℝ) / (↑(SparseCooperationStaircase.C q H n) : ℝ) ≤ (↑J.card : ℝ) ∧ (∀ w ∈ J, (↑(∑ i : Fin n, (w i).toNat) : ℝ) = (↑n : ℝ) * ((↑p : ℝ) / (↑q : ℝ))) ∧ (∀ (W : ℕ → Fin n → Bool), (∀ (k : ℕ), W k ∈ J) → SparseCooperationStaircase.concat W ∈ SparseCooperationStaircase.minimizers₀ d g) ∧ (g < SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d → ∃ μ > 0, ∀ (W : ℕ → Fin n → Bool), (∀ (k : ℕ), W k ∈ J) → ∀ (t : ℕ), SparseCooperationStaircase.concat W t = true → g + μ ≤ SparseCooperationStaircase.V d (SparseCooperationStaircase.concat W) t)"
+    },
+    {
+      "name": "SparseCooperationStaircase.cost_minimizer_dimension",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), G.T + G.S ≤ 2 * G.P → d ∈ SparseCooperationStaircase.Dom G.gain → SparseCooperationStaircase.pathDim (SparseCooperationStaircase.costMinimizers G d) = ENNReal.ofReal (SparseCooperationStaircase.h d G.gain / Real.log 2) ∧ SparseCooperationStaircase.pathDim (SparseCooperationStaircase.costMinimizers₀ G d) = ENNReal.ofReal (SparseCooperationStaircase.h d G.gain / Real.log 2)",
+      "statement_sha256": "688defc00cd6c6e46472a4a0753c6e70d707924aebf388fbcfcd5fda3d61171b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.counting_rate",
+      "statement": "∀ (d g : ℝ) (p q : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → SparseCooperationStaircase.budget (↑p / ↑q) d g ∈ Set.Icc 0 (d ^ q / (1 - d ^ q)) ∧ Filter.Tendsto (fun (m : ℕ) => Real.log ↑(SparseCooperationStaircase.P d g (m * q)) / ↑(m * q)) Filter.atTop (nhds (SparseCooperationStaircase.h d g)) ∧ (0 < SparseCooperationStaircase.h d g ↔ d ^ q < SparseCooperationStaircase.budget (↑p / ↑q) d g)",
+      "statement_sha256": "1a3e1d22344f97d494be2cd88e1d73f7d0a7fee7382cec5a032822b86a38932f",
+      "statement_typed": "∀ (d g : ℝ) (p q : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g ∈ Set.Icc 0 (d ^ q / (1 - d ^ q)) ∧ Filter.Tendsto (fun (m : ℕ) => Real.log (↑(SparseCooperationStaircase.P d g (m * q)) : ℝ) / (↑(m * q) : ℝ)) Filter.atTop (nhds (SparseCooperationStaircase.h d g)) ∧ (0 < SparseCooperationStaircase.h d g ↔ d ^ q < SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.counting_sandwich",
+      "statement": "∀ (d g : ℝ) (p q H n : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → q ≤ H → d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1 → q ∣ n → 0 < n → ↑(SparseCooperationStaircase.A (↑p / ↑q) d g n) / ↑(SparseCooperationStaircase.C q H n) ≤ min (↑(SparseCooperationStaircase.P d g n)) (Real.exp (↑n * SparseCooperationStaircase.h d g)) ∧ min (↑(SparseCooperationStaircase.P d g n)) (Real.exp (↑n * SparseCooperationStaircase.h d g)) ≤ max (↑(SparseCooperationStaircase.P d g n)) (Real.exp (↑n * SparseCooperationStaircase.h d g)) ∧ max (↑(SparseCooperationStaircase.P d g n)) (Real.exp (↑n * SparseCooperationStaircase.h d g)) ≤ ↑(SparseCooperationStaircase.C q H n) * ↑(SparseCooperationStaircase.A (↑p / ↑q) d g n)",
+      "statement_sha256": "7dc896e4538e68b4aeb37cdaa1f860e6b23f2ee6bf17af7db5b5bea31ec14ab9",
+      "statement_typed": "∀ (d g : ℝ) (p q H n : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → q ≤ H → d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1 → q ∣ n → 0 < n → (↑(SparseCooperationStaircase.A ((↑p : ℝ) / (↑q : ℝ)) d g n) : ℝ) / (↑(SparseCooperationStaircase.C q H n) : ℝ) ≤ min (↑(SparseCooperationStaircase.P d g n) : ℝ) (Real.exp ((↑n : ℝ) * SparseCooperationStaircase.h d g)) ∧ min (↑(SparseCooperationStaircase.P d g n) : ℝ) (Real.exp ((↑n : ℝ) * SparseCooperationStaircase.h d g)) ≤ max (↑(SparseCooperationStaircase.P d g n) : ℝ) (Real.exp ((↑n : ℝ) * SparseCooperationStaircase.h d g)) ∧ max (↑(SparseCooperationStaircase.P d g n) : ℝ) (Real.exp ((↑n : ℝ) * SparseCooperationStaircase.h d g)) ≤ (↑(SparseCooperationStaircase.C q H n) : ℝ) * (↑(SparseCooperationStaircase.A ((↑p : ℝ) / (↑q : ℝ)) d g n) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.deficit_bound",
+      "statement": "∀ (a d g : ℝ) (x : ℕ → Bool) (t l : ℕ), 0 < d → d < 1 → 0 < a → a ≤ 1 → g ≤ SparseCooperationStaircase.V d x t → SparseCooperationStaircase.cnt x t l ≤ ⌊↑l * a⌋₊ → ∑ j ∈ Finset.range l, d ^ (j + 1) * (↑⌊↑(j + 1) * a⌋₊ - ↑(SparseCooperationStaircase.cnt x t (j + 1))) ≤ SparseCooperationStaircase.budget a d g + d ^ (l + 1) / (1 - d) ^ 2",
+      "statement_sha256": "f7ef6e887aae762321992a4971ae3307675f15da6650ac54032a8c2777b876ce",
+      "statement_typed": "∀ (a d g : ℝ) (x : ℕ → Bool) (t l : ℕ), 0 < d → d < 1 → 0 < a → a ≤ 1 → g ≤ SparseCooperationStaircase.V d x t → SparseCooperationStaircase.cnt x t l ≤ ⌊(↑l : ℝ) * a⌋₊ → ∑ j ∈ Finset.range l, d ^ (j + 1) * ((↑⌊(↑(j + 1) : ℝ) * a⌋₊ : ℝ) - (↑(SparseCooperationStaircase.cnt x t (j + 1)) : ℝ)) ≤ SparseCooperationStaircase.budget a d g + d ^ (l + 1) / (1 - d) ^ 2"
+    },
+    {
+      "name": "SparseCooperationStaircase.dimension_limiting_frequency",
+      "statement": "∀ (d g : ℝ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → SparseCooperationStaircase.pathDim (SparseCooperationStaircase.minimizers d g) = ENNReal.ofReal (SparseCooperationStaircase.h d g / Real.log 2) ∧ SparseCooperationStaircase.pathDim (SparseCooperationStaircase.minimizers₀ d g) = ENNReal.ofReal (SparseCooperationStaircase.h d g / Real.log 2)",
+      "statement_sha256": "20807672f63c75c3a3c979e7739afb2f945abb98743a115ca1a5c2a4ad84cabb"
+    },
+    {
+      "name": "SparseCooperationStaircase.dimension_zero",
+      "statement": "∀ (d g : ℝ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → Irrational (SparseCooperationStaircase.f d g) ∨ SparseCooperationStaircase.f d g = 1 → SparseCooperationStaircase.h d g = 0",
+      "statement_sha256": "5332230933db15432cc80cf903b135ed130e747fe90442833b81b2e3e5f8602c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.discontinuity_set",
+      "statement": "∀ (d g : ℝ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → (¬ContinuousWithinAt (fun (y : ℝ) => SparseCooperationStaircase.h y g) (SparseCooperationStaircase.Dom g) d ↔ ∃ (p : ℕ) (q : ℕ), 0 < p ∧ p < q ∧ p.Coprime q ∧ IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = ↑p / ↑q} d)",
+      "statement_sha256": "d8250668d6f5f531c8e03ed3c54acbb140e9f7dbde6a7456ca95c11468b0f6ea",
+      "statement_typed": "∀ (d g : ℝ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → (¬ContinuousWithinAt (fun (y : ℝ) => SparseCooperationStaircase.h y g) (SparseCooperationStaircase.Dom g) d ↔ ∃ (p : ℕ) (q : ℕ), 0 < p ∧ p < q ∧ p.Coprime q ∧ IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = (↑p : ℝ) / (↑q : ℝ)} d)"
+    },
+    {
+      "name": "SparseCooperationStaircase.domain_characterization",
+      "statement": "∀ (d g : ℝ), 0 < g → 0 < d → d < 1 → ((∃ (x : ℕ → Bool), SparseCooperationStaircase.Admissible d g x) ↔ d ∈ SparseCooperationStaircase.Dom g)",
+      "statement_sha256": "7fa6a05392152c954e4871ca037e5936555caf0f012b6bebc0b651f85b5fdf82"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.endpoint_dimension",
+      "statement": "∀ (d g : ℝ) (p q : ℕ), 0 < g → 0 < p → p < q → p.Coprime q → IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = ↑p / ↑q} d → d + d ^ q < 1 → SparseCooperationStaircase.h d g = Real.log 2 / ↑q ∧ ∀ (m : ℕ), 0 < m → SparseCooperationStaircase.P d g (m * q) = q * (2 ^ m - 1)",
+      "statement_sha256": "0fd39840ec5f294445e8ae25aacc2bb8710acdf79b423175fea4594095dab318",
+      "statement_typed": "∀ (d g : ℝ) (p q : ℕ), 0 < g → 0 < p → p < q → p.Coprime q → IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = (↑p : ℝ) / (↑q : ℝ)} d → d + d ^ q < 1 → SparseCooperationStaircase.h d g = Real.log 2 / (↑q : ℝ) ∧ ∀ (m : ℕ), 0 < m → SparseCooperationStaircase.P d g (m * q) = q * (2 ^ m - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.endpoint_jumps",
+      "statement": "∀ (d g : ℝ) (p q : ℕ), 0 < g → 0 < p → p < q → p.Coprime q → IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = ↑p / ↑q} d → 0 < SparseCooperationStaircase.h d g ∧ Filter.Tendsto (fun (y : ℝ) => SparseCooperationStaircase.h y g) (nhdsWithin d (Set.Iio d)) (nhds (SparseCooperationStaircase.h d g)) ∧ Filter.Tendsto (fun (y : ℝ) => SparseCooperationStaircase.h y g) (nhdsWithin d (Set.Ioi d)) (nhds 0)",
+      "statement_sha256": "a0025528cf2064f6f691253524d8f2ac2c26d7db625d8c693928bfb6116a2a1a",
+      "statement_typed": "∀ (d g : ℝ) (p q : ℕ), 0 < g → 0 < p → p < q → p.Coprime q → IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = (↑p : ℝ) / (↑q : ℝ)} d → 0 < SparseCooperationStaircase.h d g ∧ Filter.Tendsto (fun (y : ℝ) => SparseCooperationStaircase.h y g) (nhdsWithin d (Set.Iio d)) (nhds (SparseCooperationStaircase.h d g)) ∧ Filter.Tendsto (fun (y : ℝ) => SparseCooperationStaircase.h y g) (nhdsWithin d (Set.Ioi d)) (nhds 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.every_nth_threshold",
+      "statement": "∀ (d g : ℝ) (n s : ℕ), 0 < g → 0 < d → d < 1 → s < n → ((SparseCooperationStaircase.Passes d g fun (t : ℕ) => decide (t % n = s)) ↔ (g / (1 + g)) ^ (1 / ↑n) ≤ d)",
+      "statement_sha256": "8919c29cd5b658535977f9d51f5be8fe0527625ec53aa69ef7bb99fb25384e36",
+      "statement_typed": "∀ (d g : ℝ) (n s : ℕ), 0 < g → 0 < d → d < 1 → s < n → ((SparseCooperationStaircase.Passes d g fun (t : ℕ) => decide (t % n = s)) ↔ (g / (1 + g)) ^ (1 / (↑n : ℝ)) ≤ d)"
+    },
+    {
+      "name": "SparseCooperationStaircase.example_half",
+      "statement": "SparseCooperationStaircase.f (1 / 2) SparseCooperationStaircase.exampleStage.gain = 1 / 2 ∧ SparseCooperationStaircase.pathDim (SparseCooperationStaircase.minimizers (1 / 2) SparseCooperationStaircase.exampleStage.gain) = 1 / 2 ∧ (∀ (m : ℕ), 0 < m → SparseCooperationStaircase.P (1 / 2) SparseCooperationStaircase.exampleStage.gain (2 * m) = 2 * (2 ^ m - 1)) ∧ Filter.Tendsto (fun (d : ℝ) => SparseCooperationStaircase.h d SparseCooperationStaircase.exampleStage.gain) (nhdsWithin (1 / 2) (Set.Ioi (1 / 2))) (nhds 0)",
+      "statement_sha256": "1bf200ec647e8e8ab95d03490d87ea72b661ef2c190b2d5c6efb733415b27708"
+    },
+    {
+      "name": "SparseCooperationStaircase.four_outcome_domain",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), G.T + G.S ≤ 2 * G.P → 0 < d → d < 1 → ((∃ (ω : ℕ → SparseCooperationStaircase.Profile), SparseCooperationStaircase.Admissible₄ G d ω) ↔ d ∈ SparseCooperationStaircase.Dom G.gain)",
+      "statement_sha256": "72ccb61d1150f41ade933fd060fe9431bb464304e18a4b2261b5f3c4bc2fc77a"
+    },
+    {
+      "name": "SparseCooperationStaircase.frequency_characterization",
+      "statement": "∀ (d g : ℝ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → IsLeast {a : ℝ | 0 < a ∧ a ≤ 1 ∧ g ≤ SparseCooperationStaircase.U a d} (SparseCooperationStaircase.f d g) ∧ (SparseCooperationStaircase.minimizers₀ d g).Nonempty ∧ ∀ (a : ℝ), 0 < a → a ≤ 1 → (SparseCooperationStaircase.f d g = a ↔ SparseCooperationStaircase.L a d ≤ g ∧ g ≤ SparseCooperationStaircase.U a d)",
+      "statement_sha256": "d4042fc69c856a623655fe65a81c18c26e767a541e6ddebf917e6dd38050b7c8"
+    },
+    {
+      "name": "SparseCooperationStaircase.frequency_in_discount",
+      "statement": "∀ (g : ℝ), 0 < g → ContinuousOn (fun (d : ℝ) => SparseCooperationStaircase.f d g) (SparseCooperationStaircase.Dom g) ∧ AntitoneOn (fun (d : ℝ) => SparseCooperationStaircase.f d g) (SparseCooperationStaircase.Dom g) ∧ (fun (d : ℝ) => SparseCooperationStaircase.f d g) '' SparseCooperationStaircase.Dom g = Set.Ioc 0 1",
+      "statement_sha256": "9d064a97cddd0782b1e217a5958d3187815acbeca78ada126a4ab77a2b901d87"
+    },
+    {
+      "name": "SparseCooperationStaircase.gain_realization",
+      "statement": "∀ (g : ℝ), (∃ (G : SparseCooperationStaircase.Stage), G.gain = g ∧ G.T + G.S ≤ 2 * G.P) ↔ 0 < g",
+      "statement_sha256": "64395c0b6c769dcca6d84fe5500a2c902ed8fa9808ad6c148a77cfd78a264b82"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.interchanged_letters",
+      "statement": "∀ (p q j : ℕ), 0 < p → p < q → SparseCooperationStaircase.floorWord (↑p / ↑q) (j * q) = true ∧ SparseCooperationStaircase.floorWord (↑p / ↑q) (j * q + 1) = false",
+      "statement_sha256": "09c1c3fa8aa8f5237076063875b4ec38b2ce53b97b4c8897fd5f4e4d2a010ed9",
+      "statement_typed": "∀ (p q j : ℕ), 0 < p → p < q → SparseCooperationStaircase.floorWord ((↑p : ℝ) / (↑q : ℝ)) (j * q) = true ∧ SparseCooperationStaircase.floorWord ((↑p : ℝ) / (↑q : ℝ)) (j * q + 1) = false"
+    },
+    {
+      "name": "SparseCooperationStaircase.interruption_threshold",
+      "statement": "∀ (d g : ℝ), 0 < d → d < 1 → ((∃ (x : ℕ → Bool), SparseCooperationStaircase.Passes d g x ∧ ∃ (s : ℕ) (t : ℕ), s < t ∧ x s = true ∧ x t = false) ↔ g ≤ d ^ 2 / (1 - d))",
+      "statement_sha256": "a54dc5056f7fc1ed8d9340d12510d323b29c5d7aedb61bbb3847cc7a719d2e00"
+    },
+    {
+      "name": "SparseCooperationStaircase.irrational_levels",
+      "statement": "∀ (g : ℝ), 0 < g → (∀ (a : ℝ), 0 < a → a ≤ 1 → Irrational a → ∃ (d₀ : ℝ), {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = a} = {d₀}) ∧ dimH {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ Irrational (SparseCooperationStaircase.f d g)} = 0",
+      "statement_sha256": "b52bfaa8d22e1ff2adf83fba29b45c0dee25eb91fab7a73ba1ab888be9313a0e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.large_denominator_jumps",
+      "statement": "∀ (g : ℝ), 0 < g → ∀ (K : Set ℝ), IsCompact K → K ⊆ SparseCooperationStaircase.Dom g → ∃ (N : ℕ), ∀ (p q : ℕ), N ≤ q → 0 < p → p < q → p.Coprime q → ∀ d ∈ K, IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = ↑p / ↑q} d → SparseCooperationStaircase.h d g = Real.log 2 / ↑q ∧ ∀ (m : ℕ), 0 < m → SparseCooperationStaircase.P d g (m * q) = q * (2 ^ m - 1)",
+      "statement_sha256": "ae80307578925ec92cbcc9f8f93e48da19f452c09eef0fd74a2873fd8df964f9",
+      "statement_typed": "∀ (g : ℝ), 0 < g → ∀ (K : Set ℝ), IsCompact K → K ⊆ SparseCooperationStaircase.Dom g → ∃ (N : ℕ), ∀ (p q : ℕ), N ≤ q → 0 < p → p < q → p.Coprime q → ∀ d ∈ K, IsGreatest {y : ℝ | y ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f y g = (↑p : ℝ) / (↑q : ℝ)} d → SparseCooperationStaircase.h d g = Real.log 2 / (↑q : ℝ) ∧ ∀ (m : ℕ), 0 < m → SparseCooperationStaircase.P d g (m * q) = q * (2 ^ m - 1)"
+    },
+    {
+      "name": "SparseCooperationStaircase.least_cost",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), G.T + G.S ≤ 2 * G.P → d ∈ SparseCooperationStaircase.Dom G.gain → IsLeast (SparseCooperationStaircase.lowCost '' {ω : ℕ → SparseCooperationStaircase.Profile | SparseCooperationStaircase.Admissible₄ G d ω}) (SparseCooperationStaircase.f d G.gain)",
+      "statement_sha256": "5c1f9618fcc9feae583b230352980c1a370667e9e1e6edd012a967ac33d03b5c"
+    },
+    {
+      "name": "SparseCooperationStaircase.least_frequency_pair",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), G.T + G.S ≤ 2 * G.P → d ∈ SparseCooperationStaircase.Dom G.gain → IsLeast ((fun (ω : ℕ → SparseCooperationStaircase.Profile) => (SparseCooperationStaircase.lowFreq₁ ω, SparseCooperationStaircase.lowFreq₂ ω)) '' {ω : ℕ → SparseCooperationStaircase.Profile | SparseCooperationStaircase.Admissible₄ G d ω}) (SparseCooperationStaircase.f d G.gain, SparseCooperationStaircase.f d G.gain)",
+      "statement_sha256": "950c214454c372d87049220ba638689df43074a53e40109926cce2a87a33c527"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.onset_asymptotics",
+      "statement": "∀ (d : ℝ) (p q : ℕ), 0 < d → d < 1 → 0 < p → p < q → p.Coprime q → Filter.Tendsto (fun (g : ℝ) => SparseCooperationStaircase.budget (↑p / ↑q) d g - d ^ q) (nhdsWithin (SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q) (Set.Iio (SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q))) (nhdsWithin 0 (Set.Ioi 0)) ∧ (∀ᶠ (g : ℝ) in nhdsWithin (SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q) (Set.Iio (SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q)), 0 < g ∧ d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = ↑p / ↑q) ∧ Asymptotics.IsEquivalent (nhdsWithin (SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q) (Set.Iio (SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q))) (fun (g : ℝ) => SparseCooperationStaircase.h d g) fun (g : ℝ) => Real.log (Real.log (1 / (SparseCooperationStaircase.budget (↑p / ↑q) d g - d ^ q)) / Real.log (1 / d ^ q)) / (↑q * (Real.log (1 / (SparseCooperationStaircase.budget (↑p / ↑q) d g - d ^ q)) / Real.log (1 / d ^ q)))",
+      "statement_sha256": "63cc0d73f49a251f24098f6385bb4093890d7d7f21a99266e0faf39e5b4aac5e",
+      "statement_typed": "∀ (d : ℝ) (p q : ℕ), 0 < d → d < 1 → 0 < p → p < q → p.Coprime q → Filter.Tendsto (fun (g : ℝ) => SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g - d ^ q) (nhdsWithin (SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q) (Set.Iio (SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q))) (nhdsWithin 0 (Set.Ioi 0)) ∧ (∀ᶠ (g : ℝ) in nhdsWithin (SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q) (Set.Iio (SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q)), 0 < g ∧ d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ)) ∧ Asymptotics.IsEquivalent (nhdsWithin (SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q) (Set.Iio (SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q))) (fun (g : ℝ) => SparseCooperationStaircase.h d g) fun (g : ℝ) => Real.log (Real.log (1 / (SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g - d ^ q)) / Real.log (1 / d ^ q)) / ((↑q : ℝ) * (Real.log (1 / (SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g - d ^ q)) / Real.log (1 / d ^ q)))"
+    },
+    {
+      "name": "SparseCooperationStaircase.periodic_cost_minimizers",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), G.T + G.S ≤ 2 * G.P → d ∈ SparseCooperationStaircase.Dom G.gain → ∀ (n : ℕ), 0 < n → ∀ (ω : ℕ → SparseCooperationStaircase.Profile), (∀ (t : ℕ), ω (t + n) = ω t) → (ω ∈ SparseCooperationStaircase.costMinimizers G d ↔ ∃ x ∈ SparseCooperationStaircase.minimizers d G.gain, (∀ (t : ℕ), x (t + n) = x t) ∧ ω = SparseCooperationStaircase.enc x)",
+      "statement_sha256": "149cb0ea54418642497140d2a174b09116c0bb28035aa610cd3fa7732f57559b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.periodic_family",
+      "statement": "∀ (d g : ℝ) (p q : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → d ^ q < SparseCooperationStaircase.budget (↑p / ↑q) d g → (∃ (k : ℕ), 2 ≤ k ∧ d ^ q / (1 - (d ^ q) ^ k) ≤ SparseCooperationStaircase.budget (↑p / ↑q) d g) ∧ ∀ (k m : ℕ), 2 ≤ k → d ^ q / (1 - (d ^ q) ^ k) ≤ SparseCooperationStaircase.budget (↑p / ↑q) d g → 0 < m → k ∣ m → 2 ^ (m / k) ≤ SparseCooperationStaircase.P d g (m * q)",
+      "statement_sha256": "9c21c08181b8a64d4194dcd83c9eb62fceaafd78ca1d55e62bee930dbd8a88aa",
+      "statement_typed": "∀ (d g : ℝ) (p q : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → d ^ q < SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g → (∃ (k : ℕ), 2 ≤ k ∧ d ^ q / (1 - (d ^ q) ^ k) ≤ SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g) ∧ ∀ (k m : ℕ), 2 ≤ k → d ^ q / (1 - (d ^ q) ^ k) ≤ SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g → 0 < m → k ∣ m → 2 ^ (m / k) ≤ SparseCooperationStaircase.P d g (m * q)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.periodic_rigidity",
+      "statement": "∀ (d g : ℝ) (p q m : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → SparseCooperationStaircase.budget (↑p / ↑q) d g ≤ d ^ q → 0 < m → ({w : Fin (m * q) → Bool | SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g} = Set.range fun (s : Fin q) (t : Fin (m * q)) => SparseCooperationStaircase.floorWord (↑p / ↑q) (↑t + ↑s)) ∧ SparseCooperationStaircase.P d g (m * q) = q ∧ ∀ (w : Fin (m * q) → Bool), SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g → ∀ (k : ℕ), (∀ (t : ℕ), SparseCooperationStaircase.rep w (t + k) = SparseCooperationStaircase.rep w t) ↔ q ∣ k",
+      "statement_sha256": "3684c6adb39fb790161f2db124afbf9e59cf882ce21b7e3dca078ecba574db37",
+      "statement_typed": "∀ (d g : ℝ) (p q m : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g ≤ d ^ q → 0 < m → ({w : Fin (m * q) → Bool | SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g} = Set.range fun (s : Fin q) (t : Fin (m * q)) => SparseCooperationStaircase.floorWord ((↑p : ℝ) / (↑q : ℝ)) ((↑t : ℕ) + (↑s : ℕ))) ∧ SparseCooperationStaircase.P d g (m * q) = q ∧ ∀ (w : Fin (m * q) → Bool), SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g → ∀ (k : ℕ), (∀ (t : ℕ), SparseCooperationStaircase.rep w (t + k) = SparseCooperationStaircase.rep w t) ↔ q ∣ k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.plateau_regularity",
+      "statement": "∀ (g : ℝ) (p q : ℕ), 0 < g → 0 < p → p ≤ q → p.Coprime q → ContinuousOn (fun (d : ℝ) => SparseCooperationStaircase.h d g) {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = ↑p / ↑q} ∧ MonotoneOn (fun (d : ℝ) => SparseCooperationStaircase.h d g) {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = ↑p / ↑q}",
+      "statement_sha256": "c3780cc51749caadda30ff752ed131db684acbe6ac95f92e559070397540cca9",
+      "statement_typed": "∀ (g : ℝ) (p q : ℕ), 0 < g → 0 < p → p ≤ q → p.Coprime q → ContinuousOn (fun (d : ℝ) => SparseCooperationStaircase.h d g) {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ)} ∧ MonotoneOn (fun (d : ℝ) => SparseCooperationStaircase.h d g) {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.rational_plateau",
+      "statement": "∀ (g : ℝ) (p q : ℕ), 0 < g → 0 < p → p ≤ q → p.Coprime q → ∃ (l : ℝ) (r : ℝ), l ∈ SparseCooperationStaircase.Dom g ∧ r ∈ SparseCooperationStaircase.Dom g ∧ l < r ∧ SparseCooperationStaircase.U (↑p / ↑q) l = g ∧ SparseCooperationStaircase.L (↑p / ↑q) r = g ∧ {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = ↑p / ↑q} = Set.Icc l r",
+      "statement_sha256": "c1161b57de4b320236a8fd344026e831584f84cae1eb517b93110a5965ce9be9",
+      "statement_typed": "∀ (g : ℝ) (p q : ℕ), 0 < g → 0 < p → p ≤ q → p.Coprime q → ∃ (l : ℝ) (r : ℝ), l ∈ SparseCooperationStaircase.Dom g ∧ r ∈ SparseCooperationStaircase.Dom g ∧ l < r ∧ SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) l = g ∧ SparseCooperationStaircase.L ((↑p : ℝ) / (↑q : ℝ)) r = g ∧ {d : ℝ | d ∈ SparseCooperationStaircase.Dom g ∧ SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ)} = Set.Icc l r"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.reduction_bijection",
+      "statement": "∀ (d g : ℝ) (p q m : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → d + d ^ q < 1 ∨ SparseCooperationStaircase.budget (↑p / ↑q) d g < min (d ^ (q - 1)) (d ^ q + (d ^ q) ^ 2) → 0 < m → Set.BijOn (fun (z : (Fin m → Bool) × Fin q) => SparseCooperationStaircase.swapWord (↑p / ↑q) q m z.1 z.2) (SparseCooperationStaircase.QSet (d ^ q) (d ^ q / (1 - d ^ q) - SparseCooperationStaircase.budget (↑p / ↑q) d g) m ×ˢ Set.univ) {w : Fin (m * q) → Bool | SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g}",
+      "statement_sha256": "70cb2b70411dff817606b190f4a0eda290900403a1c3eb374c75460e29a59d91",
+      "statement_typed": "∀ (d g : ℝ) (p q m : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → d + d ^ q < 1 ∨ SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g < min (d ^ (q - 1)) (d ^ q + (d ^ q) ^ 2) → 0 < m → Set.BijOn (fun (z : (Fin m → Bool) × Fin q) => SparseCooperationStaircase.swapWord ((↑p : ℝ) / (↑q : ℝ)) q m z.1 z.2) (SparseCooperationStaircase.QSet (d ^ q) (d ^ q / (1 - d ^ q) - SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g) m ×ˢ Set.univ) {w : Fin (m * q) → Bool | SparseCooperationStaircase.rep w ∈ SparseCooperationStaircase.minimizers d g}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.reduction_count",
+      "statement": "∀ (d g : ℝ) (p q m : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = ↑p / ↑q → d + d ^ q < 1 ∨ SparseCooperationStaircase.budget (↑p / ↑q) d g < min (d ^ (q - 1)) (d ^ q + (d ^ q) ^ 2) → 0 < m → SparseCooperationStaircase.P d g (m * q) = q * SparseCooperationStaircase.Q (d ^ q) (d ^ q / (1 - d ^ q) - SparseCooperationStaircase.budget (↑p / ↑q) d g) m",
+      "statement_sha256": "6321eeb3496558ce08af30e7b1ac573cf4f579f1db9b75e81783c46bc4ab3070",
+      "statement_typed": "∀ (d g : ℝ) (p q m : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → 0 < p → p < q → p.Coprime q → SparseCooperationStaircase.f d g = (↑p : ℝ) / (↑q : ℝ) → d + d ^ q < 1 ∨ SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g < min (d ^ (q - 1)) (d ^ q + (d ^ q) ^ 2) → 0 < m → SparseCooperationStaircase.P d g (m * q) = q * SparseCooperationStaircase.Q (d ^ q) (d ^ q / (1 - d ^ q) - SparseCooperationStaircase.budget ((↑p : ℝ) / (↑q : ℝ)) d g) m"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.staircase_formulas",
+      "statement": "∀ (d : ℝ) (p q : ℕ), 0 < d → d < 1 → 0 < p → p ≤ q → p.Coprime q → SparseCooperationStaircase.U (↑p / ↑q) d = (∑ k ∈ Finset.Icc 1 p, d ^ ⌈↑(k * q) / ↑p⌉₊) / (1 - d ^ q) ∧ SparseCooperationStaircase.L (↑p / ↑q) d = SparseCooperationStaircase.U (↑p / ↑q) d - (1 - d) * d ^ q / (1 - d ^ q)",
+      "statement_sha256": "71e000b4ea2c1d36c3635af24e34c6d1efee9b29106ea1f66a615098265212c2",
+      "statement_typed": "∀ (d : ℝ) (p q : ℕ), 0 < d → d < 1 → 0 < p → p ≤ q → p.Coprime q → SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d = (∑ k ∈ Finset.Icc 1 p, d ^ ⌈(↑(k * q) : ℝ) / (↑p : ℝ)⌉₊) / (1 - d ^ q) ∧ SparseCooperationStaircase.L ((↑p : ℝ) / (↑q : ℝ)) d = SparseCooperationStaircase.U ((↑p : ℝ) / (↑q : ℝ)) d - (1 - d) * d ^ q / (1 - d ^ q)"
+    },
+    {
+      "name": "SparseCooperationStaircase.sustainability_test",
+      "statement": "∀ (G : SparseCooperationStaircase.Stage) (d : ℝ), 0 < d → d < 1 → ∀ (x : ℕ → Bool), SparseCooperationStaircase.Sustainable G d (SparseCooperationStaircase.enc x) ↔ ∀ (t : ℕ), x t = true → G.gain ≤ SparseCooperationStaircase.V d x t",
+      "statement_sha256": "e8bbadfc3643581e0ac8e2a09ae3676fdea52a2716ab78f011ad785456e8ef5f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SparseCooperationStaircase.uniform_discrepancy",
+      "statement": "∀ (d g : ℝ) (H : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1 → ∀ (x : ℕ → Bool) (t l : ℕ), x t = true → (∀ (s : ℕ), t ≤ s → s ≤ t + l → x s = true → g ≤ SparseCooperationStaircase.V d x s) → (∀ j ≤ l, SparseCooperationStaircase.cnt x t j ≤ ⌊↑j * SparseCooperationStaircase.f d g⌋₊) → ↑l * SparseCooperationStaircase.f d g - (↑H + 2) ≤ ↑(SparseCooperationStaircase.cnt x t l)",
+      "statement_sha256": "d0b1721219414cb0b76961e03f202b11f434cbd94e2091933f32b1284e452f5a",
+      "statement_typed": "∀ (d g : ℝ) (H : ℕ), 0 < g → d ∈ SparseCooperationStaircase.Dom g → d ^ H * ((1 - d)⁻¹ + ((1 - d) ^ 2)⁻¹) < 1 → ∀ (x : ℕ → Bool) (t l : ℕ), x t = true → (∀ (s : ℕ), t ≤ s → s ≤ t + l → x s = true → g ≤ SparseCooperationStaircase.V d x s) → (∀ j ≤ l, SparseCooperationStaircase.cnt x t j ≤ ⌊(↑j : ℝ) * SparseCooperationStaircase.f d g⌋₊) → (↑l : ℝ) * SparseCooperationStaircase.f d g - ((↑H : ℝ) + 2) ≤ (↑(SparseCooperationStaircase.cnt x t l) : ℝ)"
+    },
+    {
+      "name": "SparseCooperationStaircase.unit_gain_thresholds",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ((SparseCooperationStaircase.Passes d 1 fun (x : ℕ) => true) ↔ 1 / 2 ≤ d) ∧ ((∃ (x : ℕ → Bool), SparseCooperationStaircase.Passes d 1 x ∧ ∃ (s : ℕ) (t : ℕ), s < t ∧ x s = true ∧ x t = false) ↔ (√5 - 1) / 2 ≤ d)",
+      "statement_sha256": "5cd69abd92c7ee373862c83687af483d9011a40fd91b274c6fa8ad737a4db9d6"
+    },
+    {
+      "name": "SparseCooperationStaircase.variation_dichotomy",
+      "statement": "∀ (g s α β : ℝ), 0 < g → α ≤ β → Set.Icc α β ⊆ SparseCooperationStaircase.Dom g → (∃ x ∈ Set.Icc α β, ∃ y ∈ Set.Icc α β, SparseCooperationStaircase.f x g ≠ SparseCooperationStaircase.f y g) → (SparseCooperationStaircase.powVar s (fun (d : ℝ) => SparseCooperationStaircase.h d g) (Set.Icc α β) < ⊤ ↔ 2 < s)",
+      "statement_sha256": "4667c84adb3e0133400d02cd39546cf9d097c78c5c1d569efc453f89c5d053bb"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma",
+  "description": "In the repeated prisoner's dilemma with perfect monitoring and discount factor d, consider subgame-perfect paths of mutual cooperation and mutual defection other than perpetual defection. The least cooperation frequency is a continuous staircase in d, constant on a closed interval for each rational value. The package proves that at each rational value below one the exponential growth rate of the periodic minimizing schedules determines the Hausdorff dimension of the set of all minimizers, with explicit two-sided bounds, and that an exact reduction of the periodic counts holds under either of two stated inequalities. On each closed plateau the dimension is continuous and nondecreasing; it is positive at the right endpoint of a plateau below one and tends to zero just to the right. Its s-variation on a compact interval where the frequency is nonconstant is finite exactly for s > 2. The dimension and domain results extend to all four outcomes when T + S <= 2P. Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "repeated games",
+    "Hausdorff dimension"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "arXiv:1107.3506",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1704.05130",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1142/S0218348X14500169",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.dam.2019.01.026",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}
