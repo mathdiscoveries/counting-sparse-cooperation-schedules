@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "period_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "period_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "period_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "period_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "period_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "period_12",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "count1": {
+      "auxiliary": false,
+      "key": "count1",
+      "note": "Feasible half-density words of length 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "count2": {
+      "auxiliary": false,
+      "key": "count2",
+      "note": "Feasible half-density words of length 4",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "count3": {
+      "auxiliary": false,
+      "key": "count3",
+      "note": "Feasible half-density words of length 6",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "count4": {
+      "auxiliary": false,
+      "key": "count4",
+      "note": "Feasible half-density words of length 8",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "count5": {
+      "auxiliary": false,
+      "key": "count5",
+      "note": "Feasible half-density words of length 10",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "count6": {
+      "auxiliary": false,
+      "key": "count6",
+      "note": "Feasible half-density words of length 12",
+      "ratio": null,
+      "raw": "126",
+      "tex": "126",
+      "word": "one hundred twenty-six"
+    }
+  }
+}
