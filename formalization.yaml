@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma"
+  name: "Counting equilibrium paths with the least cooperation"
   description: "In the repeated prisoner's dilemma with perfect monitoring and discount factor d, consider subgame-perfect paths of mutual cooperation and mutual defection other than perpetual defection. The least cooperation frequency is a continuous staircase in d, constant on a closed interval for each rational value. The package proves that at each rational value below one the exponential growth rate of the periodic minimizing schedules determines the Hausdorff dimension of the set of all minimizers, with explicit two-sided bounds, and that an exact reduction of the periodic counts holds under either of two stated inequalities. On each closed plateau the dimension is continuous and nondecreasing; it is positive at the right endpoint of a plateau below one and tends to zero just to the right. Its s-variation on a compact interval where the frequency is nonconstant is finite exactly for s > 2. The dimension and domain results extend to all four outcomes when T + S <= 2P. https://mathdiscoveries.org/results/counting-sparse-cooperation-schedules"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["91A20", "37B10", "28A80"]
 
 sources:
-  - title: "Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma"
+  - title: "Counting equilibrium paths with the least cooperation"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25560278"
@@ -96,7 +96,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"

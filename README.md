@@ -1,4 +1,4 @@
-# SparseCooperationStaircase: Counting the sparsest equilibrium schedules in the repeated prisoner's dilemma
+# Counting equilibrium paths with the least cooperation
 
 Lean 4 formalization (`v4.35.0`, Mathlib `v4.35.0`) of a self-posed question: how many subgame-perfect schedules of mutual cooperation and mutual defection attain the least cooperation frequency in the repeated prisoner's dilemma.
 
